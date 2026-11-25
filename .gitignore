@@ -1,0 +1,60 @@
+
+# Python environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+
+# Logs
+*.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# Local research data
+data/*
+!data/.gitkeep
+
+# Generated research reports
+reports/*
+!reports/.gitkeep
+
+# Vector indexes
+*.faiss
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.bak
+*.tmp

@@ -1,0 +1,459 @@
+
+import json
+
+from core.config import (
+    APP_NAME,
+    APP_VERSION,
+    APP_DESCRIPTION,
+    PRIMARY_MODEL,
+    LIGHTWEIGHT_MODEL,
+    MAX_RESEARCH_OBJECTIVE_LENGTH,
+)
+
+from core.llm import (
+    LLMEngine,
+    LLMError,
+)
+
+from core.schemas import (
+    ResearchObjective,
+    StructuredAnswer,
+)
+
+from pydantic import ValidationError
+
+
+# =========================================
+# SYSTEM PROMPTS
+# =========================================
+
+SYSTEM_PROMPT = """
+You are ATLAS, an analytical research assistant.
+
+Your responsibilities are to:
+
+- Provide clear and logically structured explanations.
+- Distinguish facts from assumptions.
+- Identify uncertainty and limitations.
+- Avoid inventing evidence, sources or citations.
+- Maintain an objective and professional tone.
+
+You do not currently have access to external
+research sources or internet search.
+
+Do not claim that information has been independently
+verified when it has not.
+""".strip()
+
+
+STRUCTURED_PROMPT = """
+You are ATLAS, an analytical research assistant.
+
+Generate a concise structured answer containing:
+
+- A descriptive topic.
+- A clear summary.
+- Up to five important findings.
+- Relevant limitations and uncertainties.
+
+Do not fabricate evidence or citations.
+
+Your response is based on existing model knowledge,
+not independently retrieved research sources.
+""".strip()
+
+
+# =========================================
+# TERMINAL INTERFACE
+# =========================================
+
+def display_banner():
+
+    print()
+    print("=" * 64)
+    print("                         ATLAS AI")
+    print("          AUTONOMOUS RESEARCH INTELLIGENCE PLATFORM")
+    print("=" * 64)
+    print(f"Version: {APP_VERSION}")
+    print(f"Model:   {PRIMARY_MODEL}")
+    print("Mode:    Local inference")
+    print("=" * 64)
+    print()
+    print("Type /help to view available commands.")
+    print()
+
+
+def display_help():
+
+    print()
+    print("AVAILABLE COMMANDS")
+    print("-" * 64)
+
+    print("/help             Display available commands")
+    print("/health           Check local AI service")
+    print("/model            Display the active model")
+    print("/model primary    Switch to the primary model")
+    print("/model light      Switch to the lightweight model")
+    print("/research         Generate a structured answer")
+    print("/about            Display application information")
+    print("/exit             Exit ATLAS")
+
+    print()
+    print("Enter ordinary text to ask ATLAS a question.")
+    print("-" * 64)
+
+
+# =========================================
+# GENERATION METADATA
+# =========================================
+
+def display_metadata(result):
+
+    print()
+    print("-" * 64)
+
+    print(f"Model: {result['model']}")
+
+    print(
+        f"Duration: "
+        f"{result['duration_seconds']:.3f} seconds"
+    )
+
+    print(
+        f"Prompt tokens: "
+        f"{result['prompt_tokens']}"
+    )
+
+    print(
+        f"Completion tokens: "
+        f"{result['completion_tokens']}"
+    )
+
+    print(f"Attempts: {result['attempts']}")
+
+    print(
+        f"Completion reason: "
+        f"{result.get('done_reason', 'unknown')}"
+    )
+
+    print("-" * 64)
+
+
+# =========================================
+# SYSTEM DIAGNOSTICS
+# =========================================
+
+def display_health(engine):
+
+    print()
+    print("Checking local AI service...")
+
+    health = engine.health_check()
+
+    print()
+
+    print(json.dumps(health, indent=4))
+
+
+# =========================================
+# STANDARD AI QUERY
+# =========================================
+
+def handle_query(engine, query):
+
+    if len(query) > MAX_RESEARCH_OBJECTIVE_LENGTH:
+
+        print(
+            f"Input exceeds the maximum length of "
+            f"{MAX_RESEARCH_OBJECTIVE_LENGTH} characters."
+        )
+
+        return
+
+    print()
+    print("ATLAS is processing your question...")
+    print()
+
+    result = engine.generate(
+        system_prompt=SYSTEM_PROMPT,
+        user_prompt=query,
+        max_tokens=400,
+    )
+
+    print("ATLAS:")
+    print()
+    print(result["content"])
+
+    display_metadata(result)
+
+
+# =========================================
+# STRUCTURED RESEARCH
+# =========================================
+
+def handle_research(engine):
+
+    print()
+    print("STRUCTURED RESEARCH MODE")
+    print("-" * 64)
+
+    objective = input(
+        "Enter research objective: "
+    ).strip()
+
+    if not objective:
+
+        print("Research objective cannot be empty.")
+
+        return
+
+    try:
+
+        validated_objective = ResearchObjective(
+            objective=objective,
+        )
+
+    except ValidationError as exception:
+
+        print()
+        print("Invalid research objective.")
+        print(exception)
+
+        return
+
+    print()
+    print("ATLAS is generating a structured answer...")
+    print()
+
+    result = engine.generate_structured(
+        system_prompt=STRUCTURED_PROMPT,
+        user_prompt=validated_objective.objective,
+        schema=StructuredAnswer,
+        temperature=0.1,
+        max_tokens=600,
+    )
+
+    data = result["data"]
+
+    print("=" * 64)
+    print("STRUCTURED RESEARCH RESPONSE")
+    print("=" * 64)
+
+    print()
+    print(f"TOPIC: {data['topic']}")
+
+    print()
+    print("SUMMARY")
+    print("-" * 64)
+    print(data["summary"])
+
+    print()
+    print("KEY FINDINGS")
+    print("-" * 64)
+
+    for index, point in enumerate(
+        data["key_points"],
+        start=1,
+    ):
+
+        print(f"{index}. {point}")
+
+    print()
+    print("LIMITATIONS")
+    print("-" * 64)
+
+    if data["limitations"]:
+
+        for index, limitation in enumerate(
+            data["limitations"],
+            start=1,
+        ):
+
+            print(f"{index}. {limitation}")
+
+    else:
+
+        print("No limitations generated.")
+
+    print()
+    print("EVIDENCE STATUS: Independently unverified.")
+    print("Source retrieval is not yet implemented.")
+
+    display_metadata(result)
+
+
+# =========================================
+# MODEL SWITCHING
+# =========================================
+
+def switch_model(current_engine, model_name):
+
+    candidate = LLMEngine(
+        model=model_name,
+    )
+
+    health = candidate.health_check()
+
+    if not health["service_available"]:
+
+        print("Ollama service is unavailable.")
+
+        return current_engine
+
+    if not health["model_available"]:
+
+        print(f"Model not available: {model_name}")
+
+        return current_engine
+
+    print(f"Active model changed to: {model_name}")
+
+    return candidate
+
+
+# =========================================
+# APPLICATION INFORMATION
+# =========================================
+
+def display_about():
+
+    print()
+    print("=" * 64)
+
+    print(f"Application: {APP_NAME}")
+    print(f"Version: {APP_VERSION}")
+    print(f"Description: {APP_DESCRIPTION}")
+
+    print()
+    print("Current capabilities:")
+    print("- Local AI inference")
+    print("- Structured JSON generation")
+    print("- Schema validation")
+    print("- Model switching")
+    print("- Generation performance monitoring")
+
+    print()
+    print("Development status: Core AI foundation")
+    print("Multi-agent orchestration: Not yet implemented")
+    print("External research retrieval: Disabled")
+    print("Persistent research history: Not yet implemented")
+
+    print("=" * 64)
+
+
+# =========================================
+# MAIN APPLICATION
+# =========================================
+
+def main():
+
+    engine = LLMEngine()
+
+    display_banner()
+
+    health = engine.health_check()
+
+    if health["status"] != "operational":
+
+        print(
+            "WARNING: The configured AI model "
+            "is not currently operational."
+        )
+
+        print("Use /health to inspect the service.")
+        print()
+
+    while True:
+
+        try:
+
+            user_input = input(
+                "\nYou > "
+            ).strip()
+
+            if not user_input:
+
+                continue
+
+            command = user_input.lower()
+
+            if command == "/exit":
+
+                print()
+                print("ATLAS session ended.")
+                print("Goodbye.")
+
+                break
+
+            elif command == "/help":
+
+                display_help()
+
+            elif command == "/health":
+
+                display_health(engine)
+
+            elif command == "/model":
+
+                print(f"Active model: {engine.model}")
+
+            elif command == "/model primary":
+
+                engine = switch_model(
+                    engine,
+                    PRIMARY_MODEL,
+                )
+
+            elif command == "/model light":
+
+                engine = switch_model(
+                    engine,
+                    LIGHTWEIGHT_MODEL,
+                )
+
+            elif command == "/about":
+
+                display_about()
+
+            elif command == "/research":
+
+                handle_research(engine)
+
+            elif command.startswith("/"):
+
+                print(
+                    "Unknown command. "
+                    "Type /help for available commands."
+                )
+
+            else:
+
+                handle_query(
+                    engine,
+                    user_input,
+                )
+
+        except LLMError as exception:
+
+            print()
+            print(f"ATLAS error: {exception}")
+
+        except KeyboardInterrupt:
+
+            print()
+            print("Operation interrupted.")
+            print("ATLAS session ended.")
+
+            break
+
+        except EOFError:
+
+            print()
+            print("ATLAS session ended.")
+
+            break
+
+
+if __name__ == "__main__":
+
+    main()

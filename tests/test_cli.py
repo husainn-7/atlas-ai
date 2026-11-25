@@ -125,7 +125,10 @@ class TestDisplay:
 
         assert APP_NAME in output
         assert APP_VERSION in output
-        assert "Not yet implemented" in output
+        assert "Workflow recovery: Implemented" in output
+        assert "Persistent workflow checkpoints: Optional" in output
+        assert "External research retrieval: Disabled" in output
+        assert "Independent factual verification: Not available" in output
 
     def test_metadata(
         self,

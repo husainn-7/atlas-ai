@@ -1,6 +1,8 @@
 
 import json
 
+from pydantic import ValidationError
+
 from core.config import (
     APP_NAME,
     APP_VERSION,
@@ -20,7 +22,19 @@ from core.schemas import (
     StructuredAnswer,
 )
 
-from pydantic import ValidationError
+from workflows.cli import (
+    handle_multi_agent_research,
+    display_workflow_graph,
+)
+
+from workflows.recovery_cli import (
+    display_checkpoints,
+    handle_resume_workflow,
+)
+
+from workflows.executor import WorkflowError
+
+from workflows.checkpoint import CheckpointError
 
 
 # =========================================
@@ -95,6 +109,10 @@ def display_help():
     print("/model primary    Switch to the primary model")
     print("/model light      Switch to the lightweight model")
     print("/research         Generate a structured answer")
+    print("/atlas            Start multi-agent research")
+    print("/graph            Display research workflow graph")
+    print("/checkpoints      List saved research workflows")
+    print("/resume           Resume a saved workflow")
     print("/about            Display application information")
     print("/exit             Exit ATLAS")
 
@@ -151,7 +169,6 @@ def display_health(engine):
     health = engine.health_check()
 
     print()
-
     print(json.dumps(health, indent=4))
 
 
@@ -331,12 +348,49 @@ def display_about():
     print("- Schema validation")
     print("- Model switching")
     print("- Generation performance monitoring")
+    print("- Six specialised research agents")
+    print("- LangGraph workflow orchestration")
+    print("- Conditional analytical revision loops")
+    print("- Agent execution budget enforcement")
+    print("- Workflow failure handling")
+    print("- Research quality assessment")
+    print("- Internal claim support assessment")
+    print("- Preliminary research report generation")
+    print("- Consolidated workflow performance metrics")
+    print("- Validation-aware synthesis correction")
+    print("- Detailed exception diagnostics")
+    print("- Live agent progress logging")
+    print("- Optional persistent workflow checkpoints")
+    print("- Failed and interrupted workflow recovery")
+    print("- Saved research report restoration")
 
     print()
-    print("Development status: Core AI foundation")
-    print("Multi-agent orchestration: Not yet implemented")
+    print("Specialised research agents:")
+    print("1. Planner")
+    print("2. Researcher")
+    print("3. Analyst")
+    print("4. Critic")
+    print("5. Verifier")
+    print("6. Synthesizer")
+
+    print()
+    print("Development status: Multi-agent intelligence")
+    print("Multi-agent orchestration: Implemented")
     print("External research retrieval: Disabled")
-    print("Persistent research history: Not yet implemented")
+    print("Persistent workflow checkpoints: Optional")
+    print("Workflow recovery: Implemented")
+    print("Independent factual verification: Not available")
+
+    print()
+    print(
+        "Checkpoint files contain locally stored, "
+        "unencrypted research data."
+    )
+
+    print(
+        "Research reports remain preliminary "
+        "and independently unverified."
+    )
 
     print("=" * 64)
 
@@ -419,6 +473,22 @@ def main():
 
                 handle_research(engine)
 
+            elif command == "/atlas":
+
+                handle_multi_agent_research(engine)
+
+            elif command == "/graph":
+
+                display_workflow_graph(engine)
+
+            elif command == "/checkpoints":
+
+                display_checkpoints()
+
+            elif command == "/resume":
+
+                handle_resume_workflow(engine)
+
             elif command.startswith("/"):
 
                 print(
@@ -437,6 +507,16 @@ def main():
 
             print()
             print(f"ATLAS error: {exception}")
+
+        except CheckpointError as exception:
+
+            print()
+            print(f"ATLAS checkpoint error: {exception}")
+
+        except WorkflowError as exception:
+
+            print()
+            print(f"ATLAS workflow error: {exception}")
 
         except KeyboardInterrupt:
 

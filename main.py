@@ -44,6 +44,12 @@ from documents.cli import (
 
 from documents.validator import DocumentError
 
+from retrieval.cli import (
+    handle_index_build,
+    handle_semantic_search,
+    handle_rag_query,
+)
+
 
 # =========================================
 # SYSTEM PROMPTS
@@ -135,6 +141,12 @@ def display_help():
     print("/documents        List imported documents")
     print("/document         Inspect document content and chunks")
     print("/delete           Delete a registered document")
+
+    print("\nSEMANTIC RETRIEVAL COMMANDS")
+
+    print("/index            Build the semantic document index")
+    print("/search           Search indexed research documents")
+    print("/rag              Generate document-grounded answers")
 
     print()
     print("Enter ordinary text to ask ATLAS a question.")
@@ -314,7 +326,15 @@ def handle_research(engine):
 
     print()
     print("EVIDENCE STATUS: Independently unverified.")
-    print("Source retrieval is not yet implemented.")
+
+    print(
+        "Source retrieval is not yet implemented "
+        "for this research mode."
+    )
+
+    print(
+        "Use /rag for document-grounded answers."
+    )
 
     display_metadata(result)
 
@@ -409,6 +429,34 @@ def display_about():
     print("- Duplicate document detection")
     print("- Document inspection and deletion")
 
+    print("\nSEMANTIC RETRIEVAL")
+
+    print("- CPU-based Sentence Transformer embeddings")
+    print("- MiniLM 384-dimensional embeddings")
+    print("- Lazy embedding model loading")
+    print("- Batch embedding generation")
+    print("- Normalised vector representations")
+    print("- FAISS IndexFlatIP vector indexing")
+    print("- Exact cosine similarity search")
+    print("- Persistent NumPy vector storage")
+    print("- Semantic document retrieval")
+    print("- Relevance-based passage filtering")
+    print("- Persistent index restoration")
+    print("- Stale-index detection")
+    print("- Document source traceability")
+
+    print("\nRETRIEVAL-AUGMENTED GENERATION")
+
+    print("- Bounded evidence context construction")
+    print("- Redundant passage filtering")
+    print("- Document-grounded structured generation")
+    print("- Claim-level source identifiers")
+    print("- Citation identifier validation")
+    print("- Insufficient evidence abstention")
+    print("- Conditional inference avoidance")
+    print("- Source passage inspection")
+    print("- RAG generation performance metrics")
+
     print()
     print("Specialised research agents:")
 
@@ -420,14 +468,15 @@ def display_about():
     print("6. Synthesizer")
 
     print()
-    print("Development status: Document intelligence")
+    print("Development status: Retrieval-augmented generation")
     print("Multi-agent orchestration: Implemented")
     print("Document intelligence: Implemented")
     print("Persistent document registry: Implemented")
-    print("External research retrieval: Disabled")
     print("Persistent workflow checkpoints: Optional")
     print("Workflow recovery: Implemented")
-    print("Semantic retrieval: Not yet available")
+    print("Semantic retrieval: Implemented")
+    print("Standalone RAG generation: Implemented")
+    print("External research retrieval: Disabled")
     print("Independent factual verification: Not available")
     print("OCR: Not available")
 
@@ -443,6 +492,20 @@ def display_about():
     )
 
     print(
+        "Persistent vector archives contain embeddings "
+        "and document text without encryption."
+    )
+
+    print(
+        "The embedding model may require an initial "
+        "download from Hugging Face."
+    )
+
+    print(
+        "Use /rag for document-grounded answers."
+    )
+
+    print(
         "Imported documents are not yet used "
         "automatically during AI research."
     )
@@ -450,6 +513,11 @@ def display_about():
     print(
         "Research reports remain preliminary "
         "and independently unverified."
+    )
+
+    print(
+        "Citation identifiers are validated, but "
+        "claim support is not independently verified."
     )
 
     print("=" * 64)
@@ -481,6 +549,11 @@ def main():
             "language model inference."
         )
 
+        print(
+            "Semantic search does not require "
+            "Ollama inference."
+        )
+
         print()
 
     while True:
@@ -497,7 +570,11 @@ def main():
 
             command = user_input.lower()
 
-            if command == "/exit":
+            # =============================
+            # SYSTEM COMMANDS
+            # =============================
+
+            if command in {"/exit", "exit", "/quit", "quit"}:
 
                 print()
                 print("ATLAS session ended.")
@@ -534,6 +611,10 @@ def main():
             elif command == "/about":
 
                 display_about()
+
+            # =============================
+            # MULTI-AGENT RESEARCH
+            # =============================
 
             elif command == "/research":
 
@@ -574,6 +655,22 @@ def main():
             elif command == "/delete":
 
                 handle_document_deletion()
+
+            # =============================
+            # SEMANTIC RETRIEVAL AND RAG
+            # =============================
+
+            elif command == "/index":
+
+                handle_index_build()
+
+            elif command == "/search":
+
+                handle_semantic_search()
+
+            elif command == "/rag":
+
+                handle_rag_query(engine)
 
             # =============================
             # UNKNOWN COMMANDS AND QUERIES

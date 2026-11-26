@@ -8,7 +8,7 @@ from pathlib import Path
 
 APP_NAME = "ATLAS AI"
 
-APP_VERSION = "0.3.0"
+APP_VERSION = "0.4.0"
 
 APP_DESCRIPTION = (
     "Autonomous Research Intelligence Platform"
@@ -142,7 +142,7 @@ EMBEDDING_DIMENSION = 384
 
 RETRIEVAL_TOP_K = 5
 
-VECTOR_INDEX_PATH = DATA_DIR / "atlas.faiss"
+VECTOR_INDEX_PATH = DATA_DIR / "atlas_vectors.npz"
 
 
 # =========================================

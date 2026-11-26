@@ -7,7 +7,7 @@ def test_application_name():
 
 
 def test_application_version():
-    assert config.APP_VERSION == "0.3.0"
+    assert config.APP_VERSION == "0.4.0"
 
 
 def test_primary_model():

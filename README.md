@@ -3,12 +3,14 @@
 
 ### Autonomous Research Intelligence Platform
 
-![Version](https://img.shields.io/badge/version-0.3.0-blue)
+![Version](https://img.shields.io/badge/version-0.4.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
-![Tests](https://img.shields.io/badge/tests-886%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-1014%20passed-brightgreen)
 ![LangGraph](https://img.shields.io/badge/orchestration-LangGraph-orange)
 ![Inference](https://img.shields.io/badge/inference-local-purple)
 ![Documents](https://img.shields.io/badge/documents-PDF%20%7C%20TXT%20%7C%20MD-blue)
+![RAG](https://img.shields.io/badge/RAG-FAISS-green)
+![Embeddings](https://img.shields.io/badge/embeddings-MiniLM-purple)
 ![Status](https://img.shields.io/badge/status-active%20development-orange)
 
 ## Overview
@@ -22,7 +24,8 @@ research reports.
 The platform combines local large language models,
 graph-based workflow orchestration, strict schema validation,
 persistent checkpoints, selective failure recovery, and
-a deterministic document intelligence pipeline.
+a deterministic document intelligence pipeline,
+semantic retrieval and document-grounded generation.
 
 ATLAS is being developed as an end-to-end AI engineering
 project exploring agentic AI, retrieval-augmented generation,
@@ -68,7 +71,26 @@ resource-efficient inference.
 - Exact-content duplicate detection.
 - Document inspection and deletion.
 - Registry consistency validation.
-- 886 passing automated tests across the platform.
+### Retrieval-Augmented Generation
+
+- CPU-based Sentence Transformer embeddings.
+- MiniLM 384-dimensional vector representations.
+- Lazy embedding model loading.
+- Batch embedding generation.
+- FAISS IndexFlatIP similarity search.
+- Persistent NumPy vector archives.
+- Exact cosine similarity ranking.
+- Relevance-based passage filtering.
+- Persistent index restoration.
+- Stale-index detection.
+- Bounded evidence context construction.
+- Redundant passage filtering.
+- Structured document-grounded generation.
+- Claim-level source references.
+- Citation identifier validation.
+- Insufficient evidence abstention.
+- Conditional language model inference avoidance.
+- 1,014 passing automated tests across the platform.
 
 ## System Architecture
 
@@ -117,14 +139,39 @@ flowchart TD
 
     REG --> STORE[Persistent JSON Storage]
     STORE --> CLI[Document Inspection Interface]
-    STORE -.-> FUTURE[Future Semantic Retrieval]
+    STORE --> RET[Semantic Retrieval]
 ```
 
-The research workflow and document intelligence pipeline
-currently operate independently.
+The standalone RAG pipeline now connects document
+intelligence to semantic retrieval and grounded generation.
 
-Semantic retrieval and document-grounded research will
-be introduced in a subsequent version.
+The six-agent research workflow remains independent
+of the retrieval pipeline in this version.
+
+### Retrieval-Augmented Generation Architecture
+
+```mermaid
+flowchart TD
+    DOC[Document Registry] --> CH[Document Chunks]
+    CH --> EMB[MiniLM Embedding Engine]
+    EMB --> IDX[FAISS IndexFlatIP]
+    IDX --> SAVE[Persistent NumPy Archive]
+
+    Q[Research Question] --> QE[Query Embedding]
+    QE --> SEARCH[Cosine Similarity Search]
+    IDX --> SEARCH
+
+    SEARCH --> FILTER[Relevance Filtering]
+    FILTER --> CTX[Bounded Evidence Context]
+    CTX --> CHECK{Evidence Available?}
+
+    CHECK -->|No| ABSTAIN[Insufficient Evidence]
+    CHECK -->|Yes| LLM[Local Llama Generation]
+
+    LLM --> SCHEMA[Structured Output Validation]
+    SCHEMA --> CITE[Citation Identifier Validation]
+    CITE --> ANSWER[Document-Grounded Answer]
+```
 
 ## Specialised Research Agents
 
@@ -379,6 +426,160 @@ without deleting the original source file.
 The registry is designed for local, single-user operation.
 Concurrent document imports are not supported.
 
+## Retrieval-Augmented Generation
+
+Version 0.4 introduces semantic document retrieval
+and standalone document-grounded answer generation.
+
+### Embedding Engine
+
+ATLAS uses the pretrained all-MiniLM-L6-v2 Sentence
+Transformer model to convert document passages and
+research questions into dense vector representations.
+
+The embedding engine supports:
+
+- CPU-based computation.
+- Lazy model initialisation.
+- Batch embedding generation.
+- Float32 vector representations.
+- Shape and dimensional validation.
+- Non-finite value rejection.
+- L2 vector normalisation.
+
+The embedding model may require an initial download
+from Hugging Face. Subsequent executions can reuse
+the local model cache.
+
+### Retrieval Configuration
+
+| Parameter | Value |
+|---|---|
+| Embedding model | sentence-transformers/all-MiniLM-L6-v2 |
+| Embedding device | CPU |
+| Embedding dimensions | 384 |
+| Default embedding batch size | 16 |
+| Vector index | FAISS IndexFlatIP |
+| Similarity metric | Cosine similarity |
+| Default retrieval count | 5 |
+| Default CLI relevance threshold | 0.25 |
+| Maximum indexed chunks | 25,000 |
+| Maximum vector archive size | 128 MiB |
+| Default RAG context budget | 2,500 characters |
+| Default maximum evidence passages | 5 |
+| Maximum RAG question length | 1,000 characters |
+| RAG output token budget | 384 |
+
+Similarity thresholds are initial engineering
+heuristics rather than calibrated confidence scores.
+
+### Persistent Vector Storage
+
+Vectors and associated source metadata are stored
+locally in:
+
+```text
+data/atlas_vectors.npz
+```
+
+The persistent archive contains:
+
+- Normalised embedding vectors.
+- Embedding model identity.
+- Embedding dimensions.
+- Registry format version.
+- Document chunk metadata.
+- Original source passage text.
+
+FAISS indexes are reconstructed from the stored
+vectors when the archive is restored.
+
+NumPy archive loading disables pickle deserialisation.
+
+Temporary files and atomic replacement reduce the
+risk of incomplete archive writes.
+
+### Index Consistency
+
+ATLAS compares indexed chunks against the current
+document registry before semantic retrieval.
+
+Document imports and deletions can invalidate
+the existing index.
+
+Stale indexes are rejected until rebuilt using
+the /index command.
+
+The current implementation performs full index
+rebuilding rather than incremental updates.
+
+### Evidence Context Construction
+
+Retrieved passages are ranked by cosine similarity.
+
+The context builder applies:
+
+- Minimum similarity filtering.
+- Maximum passage limits.
+- Character-based context budgeting.
+- Redundant passage detection.
+- Deterministic source identifier assignment.
+
+Each selected passage receives a short identifier,
+such as S1 or S2, while retaining its original
+document and chunk references.
+
+### Grounded Generation
+
+The local language model receives the research question
+and selected evidence passages.
+
+It generates a structured claims list and limitations.
+
+Each generated claim must reference at least one
+available evidence identifier.
+
+Answerability is derived deterministically from
+the presence of validated claims rather than
+a separate model-generated boolean field.
+
+This design removes a redundant generation decision
+that caused contradictory output during live testing
+with the lightweight 1B model.
+
+### Citation Validation
+
+Generated citations are checked against the available
+evidence context.
+
+Unknown and duplicate citation identifiers are rejected.
+
+Citations preserve:
+
+- Source filename.
+- Original document identifier.
+- Chunk identifier.
+- Page number.
+- Character offsets.
+- Retrieved passage text.
+- Semantic similarity score.
+
+Citation validation establishes reference consistency,
+not logical entailment or independent factual accuracy.
+
+### Insufficient Evidence Handling
+
+If no relevant evidence survives context construction,
+ATLAS returns an insufficient evidence response
+without invoking the language model.
+
+The language model can also abstain by generating
+an empty claims list.
+
+This mechanism avoids unnecessary inference for
+questions that cannot be supported by the available
+document collection.
+
 ## Performance Case Studies
 
 ### Multi-Agent Workflow Recovery
@@ -442,6 +643,92 @@ documents, not controlled large-document benchmarks.
 Actual performance depends on document size, structure,
 content complexity and available hardware.
 
+### Live Semantic Retrieval
+
+A four-document collection containing cybersecurity,
+machine learning, cooking and sports passages was
+indexed using the MiniLM embedding model.
+
+Research query:
+
+> How can AI detect cybersecurity threats?
+
+| Rank | Source | Cosine Similarity |
+|---:|---|---:|
+| 1 | cybersecurity.txt | 0.6613 |
+| 2 | machine_learning.txt | 0.4830 |
+| 3 | cooking.txt | 0.0654 |
+| 4 | sports.txt | -0.0591 |
+
+Both relevant cybersecurity passages ranked above
+the unrelated documents.
+
+The live retrieval test also validated:
+
+- FAISS index construction.
+- Persistent vector storage.
+- Source traceability.
+- Index restoration.
+- Stale-index detection.
+- Index rebuilding.
+- Deleted-document exclusion.
+
+Four 384-dimensional Float32 vectors required
+6,144 bytes of raw vector storage.
+
+Observed index construction duration was 14.3035 seconds,
+including initial embedding model loading.
+
+A separate warm semantic search against a single
+indexed document completed in 0.1154 seconds.
+
+### Live RAG Generation
+
+The complete RAG pipeline was demonstrated using
+Llama 3.2 1B on the local CPU-based environment.
+
+Research question:
+
+> How can artificial intelligence support cybersecurity?
+
+Generated answer:
+
+> Artificial intelligence can support cybersecurity
+> through anomaly detection and pattern recognition. [S1]
+
+The cited source was sample_research.txt, page 1,
+with character offsets 0:100.
+
+The generated claim matched the retrieved source passage.
+
+### Grounded Generation and Abstention
+
+An unrelated cooking question was subsequently
+submitted against the same cybersecurity document
+collection.
+
+| Metric | Relevant Question | Unrelated Question |
+|---|---:|---:|
+| Retrieved passages | 1 | 0 |
+| Context characters | 177 | 0 |
+| LLM generation performed | Yes | No |
+| Prompt tokens | 322 | 0 |
+| Completion tokens | 46 | 0 |
+| Total latency | 61.8050 s | 0.1141 s |
+| Status | document_grounded | insufficient_evidence |
+
+The relevant source received a cosine similarity
+score of 0.7959.
+
+The unrelated question was rejected without
+language model inference or token consumption.
+
+These results demonstrate functional end-to-end
+behaviour on a small document collection.
+
+They are not comprehensive retrieval accuracy,
+factual correctness or hardware performance benchmarks.
+
 ## Technology Stack
 
 | Technology | Purpose |
@@ -454,6 +741,11 @@ content complexity and available hardware.
 | PyMuPDF | PDF text and metadata extraction |
 | SHA-256 | Document and chunk fingerprinting |
 | JSON | Persistent checkpoints and document storage |
+| PyTorch CPU | Local embedding computation |
+| Sentence Transformers | Dense semantic embeddings |
+| MiniLM | Lightweight pretrained embedding model |
+| FAISS CPU | Exact vector similarity search |
+| NumPy | Vector operations and persistent archives |
 | Pytest | Automated testing |
 | Git | Version control |
 
@@ -489,6 +781,27 @@ python -m pip install -r requirements.txt
 ```cmd
 ollama pull llama3.2:latest
 ollama pull llama3.2:1b
+```
+
+### CPU-Based PyTorch Installation
+
+For a CPU-only environment, install PyTorch using
+the official CPU wheel index before installing
+the remaining dependencies.
+
+```cmd
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+```
+
+### Prepare the Embedding Model
+
+The model is loaded automatically on first use.
+
+To initialise its local cache manually:
+
+```cmd
+python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2', device='cpu')"
 ```
 
 ### Launch ATLAS
@@ -534,6 +847,19 @@ inference.
 | /documents | List imported documents |
 | /document | Inspect document metadata, text and chunks |
 | /delete | Remove a registered document |
+
+### Semantic Retrieval Commands
+
+| Command | Description |
+|---|---|
+| /index | Build the persistent semantic document index |
+| /search | Search indexed documents using semantic similarity |
+| /rag | Generate document-grounded answers with citations |
+
+Semantic search does not require Ollama inference.
+
+At the main command prompt, exit and quit are
+also accepted as aliases for /exit.
 
 ## Example Usage
 
@@ -638,6 +964,68 @@ Select the document and confirm deletion.
 
 The original document file remains unchanged.
 
+### Semantic Search and RAG
+
+First create a sample document from Windows
+Command Prompt:
+
+```cmd
+echo Artificial intelligence can support cybersecurity through anomaly detection and pattern recognition. > data\sample_research.txt
+```
+
+Launch ATLAS and import the document using /import.
+
+Build the semantic index:
+
+```text
+/index
+```
+
+Confirm index construction when prompted.
+
+Search the indexed documents:
+
+```text
+/search
+```
+
+Example query:
+
+```text
+How can AI help detect cybersecurity threats?
+```
+
+Semantic search returns ranked source passages
+without language model generation.
+
+For document-grounded generation, select the
+lightweight language model:
+
+```text
+/model light
+```
+
+Then enter:
+
+```text
+/rag
+```
+
+Example research question:
+
+```text
+How can artificial intelligence support cybersecurity?
+```
+
+Confirm generation when prompted.
+
+The resulting response includes supported claims,
+source identifiers, evidence passages, limitations
+and generation metrics.
+
+Rebuild the semantic index after importing or
+deleting registered documents.
+
 ## Automated Testing
 
 ATLAS AI uses automated regression testing to validate
@@ -650,10 +1038,10 @@ Run the complete test suite:
 python -m pytest tests -q
 ```
 
-Latest observed regression result during v0.3 development:
+Latest observed regression result during v0.4 development:
 
 ```text
-886 passed in 11.23s
+1014 passed in 23.74s
 ```
 
 ### Test Growth
@@ -662,8 +1050,11 @@ Latest observed regression result during v0.3 development:
 |---|---:|
 | v0.2 | 814 |
 | v0.3 | 886 |
+| v0.4 | 1,014 |
 
-Version 0.3 introduces 72 additional automated tests.
+Version 0.3 introduced 72 additional automated tests.
+
+Version 0.4 introduces 128 additional automated tests.
 
 ### Research Testing Scope
 
@@ -704,6 +1095,35 @@ Version 0.3 introduces 72 additional automated tests.
 - Document deletion and cancellation.
 - Original file preservation.
 
+### Retrieval and RAG Testing Scope
+
+- Embedding input validation.
+- Embedding dimensionality.
+- Float32 vector validation.
+- Vector normalisation.
+- Cosine similarity calculation.
+- Batch embedding generation.
+- FAISS indexing and search.
+- Duplicate chunk rejection.
+- Persistent vector restoration.
+- Corrupted archive handling.
+- Model and dimension mismatch rejection.
+- Stale-index detection.
+- Document source traceability.
+- Context budget enforcement.
+- Passage relevance filtering.
+- Redundant context filtering.
+- Citation identifier validation.
+- Insufficient evidence abstention.
+- Conditional inference avoidance.
+- RAG CLI integration.
+
+Automated retrieval tests use deterministic mock
+embeddings with actual FAISS indexing operations.
+
+Separate live tests exercise the pretrained MiniLM
+embedding model and local Llama generation.
+
 Research tests primarily use mocked language model
 responses to provide fast and repeatable validation.
 
@@ -717,6 +1137,13 @@ integration have been tested separately.
 
 ```cmd
 python -m tests.live_document_mock
+```
+
+### Standalone Retrieval Validation
+
+```cmd
+python -m tests.live_embeddings
+python -m tests.live_retrieval
 ```
 
 ## Project Structure
@@ -741,7 +1168,8 @@ atlas-ai/
 |   `-- schemas.py
 |-- data/
 |   |-- checkpoints/       # Generated locally
-|   `-- documents/         # Generated locally
+|   |-- documents/         # Generated locally
+|   `-- atlas_vectors.npz   # Generated locally
 |-- docs/
 |-- documents/
 |   |-- __init__.py
@@ -755,10 +1183,24 @@ atlas-ai/
 |-- prompts/
 |-- reports/
 |-- retrieval/
+|   |-- __init__.py
+|   |-- schemas.py
+|   |-- embeddings.py
+|   |-- vector_store.py
+|   |-- search.py
+|   |-- rag_schemas.py
+|   |-- context.py
+|   |-- rag.py
+|   `-- cli.py
 |-- tests/
 |   |-- live_document_mock.py
 |   |-- test_document_processing.py
 |   |-- test_document_cli.py
+|   |-- live_embeddings.py
+|   |-- live_retrieval.py
+|   |-- test_retrieval.py
+|   |-- test_rag.py
+|   |-- test_retrieval_cli.py
 |   `-- Other automated tests
 |-- tools/
 |-- workflows/
@@ -788,8 +1230,8 @@ unless explicitly selected by the user.
 Document imports require user confirmation before
 extracted content is stored locally.
 
-Checkpoint and document registry files contain
-unencrypted research data.
+Checkpoint files, document registry files and vector
+archives contain unencrypted research data.
 
 These files should not be treated as secure storage
 for sensitive information.
@@ -801,6 +1243,19 @@ excluded from Git by default.
 ATLAS currently does not perform external research
 retrieval or autonomous command execution.
 
+Embedding model downloads may require an internet
+connection to Hugging Face.
+
+Retrieved document content is treated as untrusted
+data within RAG prompts.
+
+Prompt instructions mitigate some document-based
+instruction injection risks but do not guarantee
+complete prompt-injection resistance.
+
+Vector archives may retain copies of deleted document
+text until the index is rebuilt or the archive is removed.
+
 Registry consistency checks are intended to detect
 invalid or inconsistent stored records, not provide
 cryptographic authentication against malicious changes.
@@ -811,7 +1266,7 @@ cryptographic authentication against malicious changes.
 
 - Research findings remain independently unverified.
 - External evidence retrieval is not implemented.
-- Retrieval-augmented generation is not implemented.
+- RAG currently operates independently of the six-agent workflow.
 - Imported documents are not yet used by research agents.
 - Schema validation does not guarantee factual accuracy.
 - Internal quality scores are heuristic assessments.
@@ -833,6 +1288,23 @@ cryptographic authentication against malicious changes.
 - Chunking uses character counts rather than token counts.
 - Chunk overlap varies with natural text boundaries.
 
+### Retrieval and RAG Limitations
+
+- Citation validation does not establish factual entailment.
+- Retrieved documents are not independently fact-checked.
+- Similarity thresholds are heuristic and uncalibrated.
+- Embedding inputs may be truncated by the model.
+- Context budgeting uses characters rather than exact tokens.
+- Long or complex questions may reduce retrieval quality.
+- FAISS search uses exact similarity computation.
+- Full index rebuilding is required after document changes.
+- Persistent vector archives are not encrypted.
+- Embedding model revisions are not yet pinned.
+- Concurrent vector-store operations are unsupported.
+- Prompt-injection resistance requires further evaluation.
+- Comprehensive retrieval benchmarks remain pending.
+- Small language models may abstain incorrectly or generate unsupported claims.
+
 ### System Limitations
 
 - Checkpoints operate at graph-node boundaries.
@@ -847,7 +1319,7 @@ cryptographic authentication against malicious changes.
 - [x] v0.1 - Core AI foundation
 - [x] v0.2 - Multi-agent intelligence and workflow recovery
 - [x] v0.3 - Document intelligence
-- [ ] v0.4 - Retrieval-augmented generation
+- [x] v0.4 - Retrieval-augmented generation
 - [ ] v0.5 - External research engine
 - [ ] v0.6 - Evidence and citation verification
 - [ ] v0.7 - Persistent research memory
@@ -860,11 +1332,12 @@ cryptographic authentication against malicious changes.
 ATLAS AI is an experimental AI engineering project
 under active development.
 
-Version 0.3 establishes a document intelligence foundation
-alongside the existing multi-agent research architecture,
-fault-tolerant workflow execution, and model-aware synthesis.
+Version 0.4 establishes a functioning standalone
+retrieval-augmented generation pipeline alongside
+the existing multi-agent research architecture,
+fault-tolerant workflow execution and document
+intelligence foundation.
 
-The next development milestone introduces CPU-based text
-embeddings, vector indexing, semantic similarity search,
-and retrieval-augmented generation with traceable
-document references.
+The next development milestone introduces external
+academic research discovery, scholarly source metadata,
+external evidence collection and research tool integration.

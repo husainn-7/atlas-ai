@@ -33,8 +33,16 @@ from workflows.recovery_cli import (
 )
 
 from workflows.executor import WorkflowError
-
 from workflows.checkpoint import CheckpointError
+
+from documents.cli import (
+    handle_document_import,
+    display_documents,
+    handle_document_inspection,
+    handle_document_deletion,
+)
+
+from documents.validator import DocumentError
 
 
 # =========================================
@@ -103,18 +111,30 @@ def display_help():
     print("AVAILABLE COMMANDS")
     print("-" * 64)
 
+    print("\nSYSTEM COMMANDS")
+
     print("/help             Display available commands")
     print("/health           Check local AI service")
     print("/model            Display the active model")
     print("/model primary    Switch to the primary model")
     print("/model light      Switch to the lightweight model")
+    print("/about            Display application information")
+    print("/exit             Exit ATLAS")
+
+    print("\nRESEARCH COMMANDS")
+
     print("/research         Generate a structured answer")
     print("/atlas            Start multi-agent research")
     print("/graph            Display research workflow graph")
     print("/checkpoints      List saved research workflows")
     print("/resume           Resume a saved workflow")
-    print("/about            Display application information")
-    print("/exit             Exit ATLAS")
+
+    print("\nDOCUMENT COMMANDS")
+
+    print("/import           Import PDF, TXT or Markdown")
+    print("/documents        List imported documents")
+    print("/document         Inspect document content and chunks")
+    print("/delete           Delete a registered document")
 
     print()
     print("Enter ordinary text to ask ATLAS a question.")
@@ -343,11 +363,17 @@ def display_about():
 
     print()
     print("Current capabilities:")
+
+    print("\nCORE AI ENGINE")
+
     print("- Local AI inference")
     print("- Structured JSON generation")
     print("- Schema validation")
     print("- Model switching")
     print("- Generation performance monitoring")
+
+    print("\nMULTI-AGENT INTELLIGENCE")
+
     print("- Six specialised research agents")
     print("- LangGraph workflow orchestration")
     print("- Conditional analytical revision loops")
@@ -358,14 +384,34 @@ def display_about():
     print("- Preliminary research report generation")
     print("- Consolidated workflow performance metrics")
     print("- Validation-aware synthesis correction")
+    print("- Model-aware compact synthesis")
+
+    print("\nWORKFLOW RELIABILITY")
+
     print("- Detailed exception diagnostics")
     print("- Live agent progress logging")
     print("- Optional persistent workflow checkpoints")
     print("- Failed and interrupted workflow recovery")
     print("- Saved research report restoration")
 
+    print("\nDOCUMENT INTELLIGENCE")
+
+    print("- PDF, TXT and Markdown ingestion")
+    print("- Document format and size validation")
+    print("- PDF metadata extraction")
+    print("- Page-aware text extraction")
+    print("- Unicode text normalisation")
+    print("- SHA-256 document fingerprinting")
+    print("- Overlapping text chunking")
+    print("- Page-level source traceability")
+    print("- Character-level source offsets")
+    print("- Persistent document registry")
+    print("- Duplicate document detection")
+    print("- Document inspection and deletion")
+
     print()
     print("Specialised research agents:")
+
     print("1. Planner")
     print("2. Researcher")
     print("3. Analyst")
@@ -374,17 +420,31 @@ def display_about():
     print("6. Synthesizer")
 
     print()
-    print("Development status: Multi-agent intelligence")
+    print("Development status: Document intelligence")
     print("Multi-agent orchestration: Implemented")
+    print("Document intelligence: Implemented")
+    print("Persistent document registry: Implemented")
     print("External research retrieval: Disabled")
     print("Persistent workflow checkpoints: Optional")
     print("Workflow recovery: Implemented")
+    print("Semantic retrieval: Not yet available")
     print("Independent factual verification: Not available")
+    print("OCR: Not available")
 
     print()
     print(
         "Checkpoint files contain locally stored, "
         "unencrypted research data."
+    )
+
+    print(
+        "Imported documents and extracted chunks "
+        "are stored locally as unencrypted JSON."
+    )
+
+    print(
+        "Imported documents are not yet used "
+        "automatically during AI research."
     )
 
     print(
@@ -415,6 +475,12 @@ def main():
         )
 
         print("Use /health to inspect the service.")
+
+        print(
+            "Document processing does not require "
+            "language model inference."
+        )
+
         print()
 
     while True:
@@ -489,6 +555,30 @@ def main():
 
                 handle_resume_workflow(engine)
 
+            # =============================
+            # DOCUMENT INTELLIGENCE
+            # =============================
+
+            elif command == "/import":
+
+                handle_document_import()
+
+            elif command == "/documents":
+
+                display_documents()
+
+            elif command == "/document":
+
+                handle_document_inspection()
+
+            elif command == "/delete":
+
+                handle_document_deletion()
+
+            # =============================
+            # UNKNOWN COMMANDS AND QUERIES
+            # =============================
+
             elif command.startswith("/"):
 
                 print(
@@ -517,6 +607,11 @@ def main():
 
             print()
             print(f"ATLAS workflow error: {exception}")
+
+        except DocumentError as exception:
+
+            print()
+            print(f"ATLAS document error: {exception}")
 
         except KeyboardInterrupt:
 

@@ -44,6 +44,8 @@ from documents.cli import (
 
 from documents.validator import DocumentError
 
+from research.cli import handle_paper_search
+
 from retrieval.cli import (
     handle_index_build,
     handle_semantic_search,
@@ -66,8 +68,8 @@ Your responsibilities are to:
 - Avoid inventing evidence, sources or citations.
 - Maintain an objective and professional tone.
 
-You do not currently have access to external
-research sources or internet search.
+This conversation mode does not retrieve external
+research sources or internet search results.
 
 Do not claim that information has been independently
 verified when it has not.
@@ -141,6 +143,10 @@ def display_help():
     print("/documents        List imported documents")
     print("/document         Inspect document content and chunks")
     print("/delete           Delete a registered document")
+
+    print("\nEXTERNAL RESEARCH COMMANDS")
+
+    print("/papers           Discover academic research sources")
 
     print("\nSEMANTIC RETRIEVAL COMMANDS")
 
@@ -445,6 +451,21 @@ def display_about():
     print("- Stale-index detection")
     print("- Document source traceability")
 
+    print("\nEXTERNAL RESEARCH INTELLIGENCE")
+
+    print("- arXiv academic preprint discovery")
+    print("- Crossref scholarly metadata retrieval")
+    print("- Academic author and abstract extraction")
+    print("- DOI and arXiv source identifiers")
+    print("- Cross-provider source deduplication")
+    print("- Provider-specific request rate limiting")
+    print("- Controlled network retries")
+    print("- HTTPS endpoint restrictions")
+    print("- External search confirmation")
+    print("- Partial provider failure handling")
+    print("- Academic source provenance")
+    print("- Research search performance metrics")
+
     print("\nRETRIEVAL-AUGMENTED GENERATION")
 
     print("- Bounded evidence context construction")
@@ -468,7 +489,7 @@ def display_about():
     print("6. Synthesizer")
 
     print()
-    print("Development status: Retrieval-augmented generation")
+    print("Development status: External research intelligence")
     print("Multi-agent orchestration: Implemented")
     print("Document intelligence: Implemented")
     print("Persistent document registry: Implemented")
@@ -476,8 +497,20 @@ def display_about():
     print("Workflow recovery: Implemented")
     print("Semantic retrieval: Implemented")
     print("Standalone RAG generation: Implemented")
-    print("External research retrieval: Disabled")
+    print("Manual academic research discovery: Implemented")
+    print("Automatic agent research retrieval: Disabled")
+    print("Automatic PDF downloads: Disabled")
     print("Independent factual verification: Not available")
+
+    print(
+        "Use /papers to discover academic sources. "
+        "External searches require confirmation."
+    )
+
+    print(
+        "Academic search queries are transmitted "
+        "to selected external providers."
+    )
     print("OCR: Not available")
 
     print()
@@ -659,6 +692,10 @@ def main():
             # =============================
             # SEMANTIC RETRIEVAL AND RAG
             # =============================
+
+            elif command == "/papers":
+
+                handle_paper_search()
 
             elif command == "/index":
 

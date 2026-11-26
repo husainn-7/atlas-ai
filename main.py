@@ -45,6 +45,7 @@ from documents.cli import (
 from documents.validator import DocumentError
 
 from research.cli import handle_paper_search
+from evidence.cli import handle_verification
 
 from retrieval.cli import (
     handle_index_build,
@@ -147,6 +148,10 @@ def display_help():
     print("\nEXTERNAL RESEARCH COMMANDS")
 
     print("/papers           Discover academic research sources")
+
+    print("\nEVIDENCE ASSESSMENT COMMANDS")
+
+    print("/verify           Assess claims against available evidence")
 
     print("\nSEMANTIC RETRIEVAL COMMANDS")
 
@@ -451,6 +456,20 @@ def display_about():
     print("- Stale-index detection")
     print("- Document source traceability")
 
+    print("\nEVIDENCE AND CITATION VERIFICATION")
+
+    print("- Unified local and academic evidence collection")
+    print("- Semantic evidence relevance ranking")
+    print("- Structured claim support assessment")
+    print("- Supporting and contradicting evidence classification")
+    print("- Exact evidence quotation validation")
+    print("- Numbered evidence citations")
+    print("- Document-level source provenance")
+    print("- Academic source references")
+    print("- Insufficient evidence abstention")
+    print("- Explicit external search confirmation")
+    print("- Independent verification limitations")
+
     print("\nEXTERNAL RESEARCH INTELLIGENCE")
 
     print("- arXiv academic preprint discovery")
@@ -489,7 +508,7 @@ def display_about():
     print("6. Synthesizer")
 
     print()
-    print("Development status: External research intelligence")
+    print("Development status: Evidence and citation verification")
     print("Multi-agent orchestration: Implemented")
     print("Document intelligence: Implemented")
     print("Persistent document registry: Implemented")
@@ -692,6 +711,10 @@ def main():
             # =============================
             # SEMANTIC RETRIEVAL AND RAG
             # =============================
+
+            elif command == "/verify":
+
+                handle_verification(engine)
 
             elif command == "/papers":
 

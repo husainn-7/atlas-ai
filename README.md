@@ -3,9 +3,9 @@
 
 ### Autonomous Research Intelligence Platform
 
-![Version](https://img.shields.io/badge/version-0.5.0-blue)
+![Version](https://img.shields.io/badge/version-0.6.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
-![Tests](https://img.shields.io/badge/tests-1165%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-1276%20passed-brightgreen)
 ![LangGraph](https://img.shields.io/badge/orchestration-LangGraph-orange)
 ![Inference](https://img.shields.io/badge/inference-local-purple)
 ![Documents](https://img.shields.io/badge/documents-PDF%20%7C%20TXT%20%7C%20MD-blue)
@@ -91,7 +91,7 @@ resource-efficient inference.
 - Citation identifier validation.
 - Insufficient evidence abstention.
 - Conditional language model inference avoidance.
-- 1,165 passing automated tests across the platform.
+- 1,276 passing automated tests across the platform.
 
 ### External Research Intelligence
 
@@ -107,6 +107,19 @@ resource-efficient inference.
 - Partial provider failure handling.
 - Explicit external search confirmation.
 - Research search performance monitoring.
+
+### Evidence and Citation Verification
+
+- Unified local and academic evidence collection.
+- Semantic evidence relevance ranking.
+- Structured claim support assessment.
+- Supporting and contradicting evidence classification.
+- Exact evidence quotation validation.
+- Persistent source identifiers within assessment reports.
+- Numbered document and academic citations.
+- Insufficient evidence abstention.
+- Conditional language model inference.
+- Explicit external search confirmation.
 
 ## System Architecture
 
@@ -703,6 +716,133 @@ Full-text paper downloads, autonomous agent searches
 and automatic academic evidence integration remain
 disabled or unimplemented in this version.
 
+## Evidence and Citation Verification
+
+Version 0.6 connects local document retrieval and
+external academic discovery through a unified
+evidence assessment pipeline.
+
+### Evidence Architecture
+
+```mermaid
+flowchart TD
+    Q[Research Claim] --> C[Evidence Collector]
+    C --> L[Local Semantic Retrieval]
+    C --> A[Academic Research APIs]
+    L --> U[Unified Evidence Collection]
+    A --> U
+    U --> R[Semantic Evidence Ranking]
+    R --> F{Eligible Evidence?}
+    F -->|No| I[Insufficient Evidence]
+    F -->|Yes| M[Local Language Model]
+    M --> V[Quotation and Reference Validation]
+    V --> S[Claim Assessment]
+    S --> B[Numbered Citations]
+    B --> O[Evidence Assessment Report]
+    I --> O
+```
+
+### Evidence Types
+
+| Type | Description |
+|---|---|
+| Document passage | Extracted text with page and character offsets |
+| Academic abstract | Research summary supplied by an academic provider |
+| Bibliographic metadata | Publication identity and descriptive information |
+
+Bibliographic metadata alone is excluded from
+scientific claim support assessment.
+
+### Evidence Collection
+
+Local and academic adapters convert retrieved
+records into common validated evidence schemas.
+
+Document provenance preserves document identifiers,
+chunk identifiers, filenames, page numbers and
+normalised character offsets.
+
+Academic provenance preserves provider identifiers,
+authors, publication years, DOIs and source URLs.
+
+External collection requires explicit confirmation.
+
+### Semantic Evidence Ranking
+
+Evidence records are ranked using MiniLM embeddings
+and cosine similarity.
+
+The ranker excludes bibliographic metadata and
+applies a configurable relevance threshold.
+
+Similarity indicates semantic relevance rather
+than factual accuracy or logical entailment.
+
+### Claim Assessment Configuration
+
+| Parameter | Value |
+|---|---|
+| Default minimum relevance score | 0.25 |
+| Maximum evidence excerpts per claim | 3 |
+| Maximum excerpt length | 700 characters |
+| Maximum claim length | 1,000 characters |
+| Maximum claims per engine assessment | 10 |
+| Structured generation token budget | 384 |
+| CLI claims per assessment | 1 |
+
+### Assessment Outcomes
+
+| Status | Meaning |
+|---|---|
+| supported | Selected evidence provisionally supports the claim |
+| partially_supported | Supporting and contradicting judgments coexist |
+| contradicted | Selected evidence provisionally contradicts the claim |
+| insufficient_evidence | No eligible or conclusive evidence |
+| unassessed | Assessment failed generation or validation |
+
+All classifications remain model-generated
+judgments rather than independently verified facts.
+
+### Quotation Validation
+
+Supporting and contradicting judgments require
+exact quotations from supplied evidence excerpts.
+
+ATLAS validates:
+
+- Evidence identifier existence.
+- Duplicate judgment rejection.
+- Complete judgment coverage.
+- Exact quotation matching.
+- Supporting and contradicting reference consistency.
+- Quotation classification consistency.
+
+Validated quotations are retained in the
+assessment report.
+
+Exact quotation matching does not establish
+that the model interpreted the evidence correctly.
+
+### Citation Construction
+
+Numbered references preserve local document
+provenance and academic source metadata.
+
+Repeated evidence references reuse their
+assigned citation numbers within a report.
+
+The citation format is an internal numbered
+reference format rather than formal APA or IEEE.
+
+### Conditional Inference
+
+When no eligible evidence passes the relevance
+filter, claim assessment returns insufficient
+evidence without invoking the language model.
+
+Missing evidence does not establish that
+a claim is false.
+
 ## Performance Case Studies
 
 ### Multi-Agent Workflow Recovery
@@ -895,6 +1035,49 @@ It does not establish comprehensive retrieval accuracy,
 peer-review status, scientific quality or factual
 correctness of the retrieved publications.
 
+### Live Evidence Assessment
+
+The evidence assessment pipeline was validated
+using Llama 3.2 1B and a local cybersecurity
+document on the existing CPU-based environment.
+
+Two claims were evaluated:
+
+1. Artificial intelligence can support cybersecurity
+   through anomaly detection and pattern recognition.
+2. Chocolate cake requires cocoa powder.
+
+| Metric | Supported Claim | Unrelated Claim |
+|---|---:|---:|
+| Evidence records | 1 | 0 |
+| Collection duration | 30.6165 s | 0.4636 s |
+| Assessment duration | 51.8857 s | 0.0002 s |
+| Validated quotations | 1 | 0 |
+| Supporting citations | 1 | 0 |
+| Language model inference | Yes | No |
+| Assessment status | supported | insufficient_evidence |
+
+The supported claim retained an exact quotation
+from sample_research.txt, page 1, characters 0:100.
+
+The unrelated claim returned insufficient evidence
+without language model assessment.
+
+Both live validation scenarios passed.
+
+Total observed validation duration: 84.3903 seconds.
+
+These results demonstrate functional local evidence
+assessment, quotation validation, source traceability
+and conditional inference avoidance.
+
+They are not comprehensive factual accuracy,
+entailment or performance benchmarks.
+
+Combined academic and local assessment has been
+tested using mocked components. Broader live
+academic assessment remains pending.
+
 ## Technology Stack
 
 | Technology | Purpose |
@@ -1026,6 +1209,15 @@ inference.
 
 External academic research requires an internet
 connection but does not require Ollama inference.
+
+### Evidence Assessment Commands
+
+| Command | Description |
+|---|---|
+| /verify | Assess claims against available evidence |
+
+The verification interface supports local documents,
+external academic abstracts or combined evidence.
 
 ### Semantic Retrieval Commands
 
@@ -1241,6 +1433,43 @@ individual provider execution metrics.
 The results are not automatically inserted into
 the local document registry or research workflow.
 
+### Evidence Assessment
+
+Launch ATLAS:
+
+```cmd
+python main.py
+```
+
+Select the lightweight language model:
+
+```text
+/model light
+```
+
+Start evidence assessment:
+
+```text
+/verify
+```
+
+Enter a claim to assess.
+
+Available evidence sources:
+
+1. Local documents only.
+2. External academic sources only.
+3. Local and external evidence.
+
+Local assessment requires a current semantic index.
+
+External assessment requires confirmation before
+search queries are transmitted to academic APIs.
+
+The resulting report includes claim classifications,
+supporting and contradicting references, validated
+quotations, limitations and execution metrics.
+
 ## Automated Testing
 
 ATLAS AI uses automated regression testing to validate
@@ -1253,10 +1482,10 @@ Run the complete test suite:
 python -m pytest tests -q
 ```
 
-Latest observed regression result during v0.5 development:
+Latest observed regression result during v0.6 development:
 
 ```text
-1165 passed in 18.84s
+1276 passed in 24.64s
 ```
 
 ### Test Growth
@@ -1267,12 +1496,15 @@ Latest observed regression result during v0.5 development:
 | v0.3 | 886 |
 | v0.4 | 1,014 |
 | v0.5 | 1,165 |
+| v0.6 | 1,276 |
 
 Version 0.3 introduced 72 additional automated tests.
 
 Version 0.4 introduced 128 additional automated tests.
 
-Version 0.5 introduces 151 additional automated tests.
+Version 0.5 introduced 151 additional automated tests.
+
+Version 0.6 introduces 111 additional automated tests.
 
 ### Research Testing Scope
 
@@ -1379,6 +1611,31 @@ HTTP and provider responses.
 Real arXiv and Crossref API compatibility has
 been validated separately through a live search.
 
+### Evidence Assessment Testing Scope
+
+- Unified evidence schema validation.
+- Local and academic evidence adapters.
+- Evidence collection and deduplication.
+- External search confirmation.
+- Missing and stale index handling.
+- Semantic evidence ranking.
+- Invalid embedding rejection.
+- Metadata-only evidence exclusion.
+- Structured claim assessment.
+- Supporting and contradicting classifications.
+- Fabricated quotation rejection.
+- Unknown and duplicate reference rejection.
+- Citation numbering and reference construction.
+- Ranking and generation failure handling.
+- Insufficient evidence abstention.
+- Verification CLI integration.
+
+### Standalone Evidence Validation
+
+```cmd
+python -m tests.live_evidence
+```
+
 ### Standalone Retrieval Validation
 
 ```cmd
@@ -1419,6 +1676,15 @@ atlas-ai/
 |   |-- chunker.py
 |   |-- registry.py
 |   `-- cli.py
+|-- evidence/
+|   |-- __init__.py
+|   |-- schemas.py
+|   |-- adapters.py
+|   |-- collector.py
+|   |-- ranking.py
+|   |-- assessment.py
+|   |-- citations.py
+|   `-- cli.py
 |-- memory/
 |-- prompts/
 |-- reports/
@@ -1456,6 +1722,10 @@ atlas-ai/
 |   |-- test_research_providers.py
 |   |-- test_academic_search.py
 |   |-- test_research_cli.py
+|   |-- live_evidence.py
+|   |-- test_evidence_collection.py
+|   |-- test_evidence_assessment.py
+|   |-- test_evidence_citations.py
 |   `-- Other automated tests
 |-- tools/
 |-- workflows/
@@ -1588,6 +1858,21 @@ cryptographic authentication against malicious changes.
 - Retrieved academic sources are not yet persisted.
 - Automatic evidence integration remains unimplemented.
 
+### Evidence Assessment Limitations
+
+- Claim assessments are not independent factual verification.
+- Exact quotation matching does not establish entailment.
+- Evidence ranking uses uncalibrated similarity thresholds.
+- Long evidence records may be truncated.
+- Academic assessment is primarily abstract-based.
+- Only selected evidence excerpts are assessed.
+- Small language models may misinterpret evidence.
+- Conflicting judgments receive partially_supported status.
+- Citation formatting is not formal APA or IEEE.
+- Evidence assessment remains separate from the six-agent workflow.
+- Comprehensive factual accuracy evaluation remains pending.
+- Persistent research history is not yet implemented.
+
 ### System Limitations
 
 - Checkpoints operate at graph-node boundaries.
@@ -1604,7 +1889,7 @@ cryptographic authentication against malicious changes.
 - [x] v0.3 - Document intelligence
 - [x] v0.4 - Retrieval-augmented generation
 - [x] v0.5 - External research engine
-- [ ] v0.6 - Evidence and citation verification
+- [x] v0.6 - Evidence and citation verification
 - [ ] v0.7 - Persistent research memory
 - [ ] v0.8 - Full-stack research dashboard
 - [ ] v0.9 - Evaluation, security and optimisation
@@ -1615,11 +1900,13 @@ cryptographic authentication against malicious changes.
 ATLAS AI is an experimental AI engineering project
 under active development.
 
-Version 0.5 introduces live academic research discovery
-through arXiv and Crossref alongside the existing local
-RAG pipeline, document intelligence and multi-agent
-research architecture.
+Version 0.6 introduces a unified evidence assessment
+pipeline connecting local semantic retrieval and
+external academic research discovery.
 
-The next development milestone focuses on evidence
-integration, citation consistency, claim assessment
-and evidence-aware research generation.
+The system provides provisional claim assessments,
+validated evidence quotations and traceable citations.
+
+The next development milestone focuses on persistent
+research memory, SQLite-backed history and restoration
+of research records.

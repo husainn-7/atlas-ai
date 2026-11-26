@@ -777,6 +777,8 @@ def handle_multi_agent_research(
 
         print("\nResearch workflow completed.")
 
+        return report, report.objective
+
     except ValidationError as exception:
 
         print("\nInvalid research configuration.")

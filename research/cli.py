@@ -435,6 +435,8 @@ def handle_paper_search(engine=None):
 
         display_academic_results(response)
 
+        return response, request.query
+
     except ValidationError as exc:
 
         print(

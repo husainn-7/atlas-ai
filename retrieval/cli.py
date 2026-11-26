@@ -571,6 +571,8 @@ def handle_rag_query(llm_engine, retriever=None):
 
         display_grounded_answer(answer)
 
+        return (answer, answer.query)
+
     except RETRIEVAL_EXCEPTIONS as exception:
 
         display_retrieval_error(exception)

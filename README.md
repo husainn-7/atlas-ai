@@ -3,9 +3,9 @@
 
 ### Autonomous Research Intelligence Platform
 
-![Version](https://img.shields.io/badge/version-0.6.0-blue)
+![Version](https://img.shields.io/badge/version-0.7.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
-![Tests](https://img.shields.io/badge/tests-1276%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-1397%20passed-brightgreen)
 ![LangGraph](https://img.shields.io/badge/orchestration-LangGraph-orange)
 ![Inference](https://img.shields.io/badge/inference-local-purple)
 ![Documents](https://img.shields.io/badge/documents-PDF%20%7C%20TXT%20%7C%20MD-blue)
@@ -1078,6 +1078,81 @@ Combined academic and local assessment has been
 tested using mocked components. Broader live
 academic assessment remains pending.
 
+## Persistent Research Memory
+
+Version 0.7 introduces SQLite-backed research
+persistence with explicit user-controlled saving,
+typed restoration and local report exports.
+
+### Supported Research Records
+
+| Record Type | Source Command |
+|---|---|
+| Structured answer | /research |
+| Multi-agent research report | /atlas |
+| Academic search results | /papers |
+| Document-grounded answer | /rag |
+| Evidence assessment | /verify |
+
+### Memory Architecture
+
+```mermaid
+flowchart TD
+    A[Research Commands] --> B[Validated Research Results]
+    B --> C[Temporary Research Session]
+    C --> D{Explicit Save Confirmation}
+    D -->|No| E[No Database Write]
+    D -->|Yes| F[Research Record Codec]
+    F --> G[SQLite Repository]
+    G --> H[Research History]
+    G --> I[Typed Restoration]
+    G --> J[JSON and Markdown Export]
+    G --> K[Confirmed Record Deletion]
+```
+
+### Storage Capabilities
+
+- SQLite-backed persistent research storage.
+- Schema version management.
+- Transaction-based database operations.
+- Unique research record identifiers.
+- SHA-256 payload integrity fingerprints.
+- Parameterised SQL queries.
+- Foreign key enforcement.
+- Research titles, tags and timestamps.
+- Keyword and record-type filtering.
+- Paginated research history.
+- Typed research result restoration.
+- JSON and Markdown report exports.
+- Database statistics and integrity diagnostics.
+- Explicit saving, export and deletion confirmation.
+
+### Storage Configuration
+
+| Parameter | Value |
+|---|---|
+| Database location | memory/atlas.db |
+| Database schema version | 1 |
+| Maximum payload size | 10 MiB |
+| Maximum record title length | 250 characters |
+| Maximum query length | 4,000 characters |
+| Maximum tags per record | 10 |
+| Default history page size | 20 records |
+| Maximum history page size | 100 records |
+| Automatic research saving | Disabled |
+| Database encryption | Disabled |
+| External memory synchronisation | Disabled |
+
+Research records retain their original structured
+payloads rather than storing only generated text.
+
+Restoration reconstructs supported Pydantic objects
+without repeating language model generation or
+external academic API requests.
+
+SHA-256 payload fingerprints help detect inconsistent
+stored data but do not establish authenticity.
+
 ## Technology Stack
 
 | Technology | Purpose |
@@ -1099,6 +1174,8 @@ academic assessment remains pending.
 | Crossref REST API | Scholarly publication metadata |
 | urllib | Standard-library HTTP networking |
 | ElementTree | Atom XML response processing |
+| SQLite | Persistent research memory |
+| sqlite3 | Standard-library database operations |
 | Pytest | Automated testing |
 | Git | Version control |
 
@@ -1209,6 +1286,20 @@ inference.
 
 External academic research requires an internet
 connection but does not require Ollama inference.
+
+### Research Memory Commands
+
+| Command | Description |
+|---|---|
+| /save | Save the latest research result |
+| /history | Search and browse saved research |
+| /restore | Restore a saved research result |
+| /export | Export research as JSON or Markdown |
+| /forget | Delete a saved research record |
+| /memory | Display database statistics |
+
+Research saving is optional and requires explicit
+confirmation.
 
 ### Evidence Assessment Commands
 
@@ -1470,6 +1561,74 @@ The resulting report includes claim classifications,
 supporting and contradicting references, validated
 quotations, limitations and execution metrics.
 
+### Persistent Research Memory
+
+Launch ATLAS:
+
+```cmd
+python main.py
+```
+
+Generate a supported research result using
+/research, /atlas, /papers, /rag or /verify.
+
+Save the latest available result:
+
+```text
+/save
+```
+
+Provide an optional custom title and comma-separated
+tags, then confirm permanent storage.
+
+Browse saved research:
+
+```text
+/history
+```
+
+History can be filtered by keyword, research
+record type and tag.
+
+Copy the unique record identifier to restore
+the original research result:
+
+```text
+/restore
+```
+
+Restoration does not require another model
+generation or external research request.
+
+Export a saved research result:
+
+```text
+/export
+```
+
+Select JSON or Markdown and confirm the export.
+
+Exported files are stored in the reports directory.
+Existing exports are not overwritten.
+
+Inspect database statistics:
+
+```text
+/memory
+```
+
+Delete a saved research record:
+
+```text
+/forget
+```
+
+Enter the record identifier and confirm deletion.
+
+Deleting a research record does not remove
+previous exports, original documents or
+workflow checkpoints.
+
 ## Automated Testing
 
 ATLAS AI uses automated regression testing to validate
@@ -1482,10 +1641,10 @@ Run the complete test suite:
 python -m pytest tests -q
 ```
 
-Latest observed regression result during v0.6 development:
+Latest observed regression result during v0.7 development:
 
 ```text
-1276 passed in 24.64s
+1397 passed in 22.85s
 ```
 
 ### Test Growth
@@ -1497,6 +1656,7 @@ Latest observed regression result during v0.6 development:
 | v0.4 | 1,014 |
 | v0.5 | 1,165 |
 | v0.6 | 1,276 |
+| v0.7 | 1,397 |
 
 Version 0.3 introduced 72 additional automated tests.
 
@@ -1504,7 +1664,9 @@ Version 0.4 introduced 128 additional automated tests.
 
 Version 0.5 introduced 151 additional automated tests.
 
-Version 0.6 introduces 111 additional automated tests.
+Version 0.6 introduced 111 additional automated tests.
+
+Version 0.7 introduces 121 additional automated tests.
 
 ### Research Testing Scope
 
@@ -1636,6 +1798,48 @@ been validated separately through a live search.
 python -m tests.live_evidence
 ```
 
+### Persistent Research Memory Testing Scope
+
+- Research record schema validation.
+- Timestamp and tag normalisation.
+- JSON payload validation.
+- Database schema initialisation.
+- Unsupported schema version rejection.
+- Transaction rollback.
+- Foreign key enforcement.
+- Persistent record storage.
+- Duplicate record rejection.
+- Payload fingerprint validation.
+- Parameterised SQL operations.
+- Research metadata updates.
+- Confirmed record deletion.
+- Database statistics.
+- History keyword and tag filtering.
+- Record-type filtering and pagination.
+- Typed structured-answer restoration.
+- JSON export round trips.
+- Markdown report generation.
+- Existing export protection.
+- Temporary research session management.
+- Memory CLI confirmation handling.
+
+Memory tests use temporary databases and
+export directories.
+
+The persistence demonstration can be executed
+without Ollama inference:
+
+```cmd
+python -m tests.live_memory
+```
+
+The demonstration uses a controlled structured
+research result rather than newly generated
+language model output.
+
+Comprehensive end-to-end memory capture testing
+across all five research handlers remains pending.
+
 ### Standalone Retrieval Validation
 
 ```cmd
@@ -1686,6 +1890,17 @@ atlas-ai/
 |   |-- citations.py
 |   `-- cli.py
 |-- memory/
+|   |-- config.py
+|   |-- schemas.py
+|   |-- database.py
+|   |-- repository.py
+|   |-- history.py
+|   |-- restoration.py
+|   |-- exporter.py
+|   |-- session.py
+|   |-- integration.py
+|   |-- cli.py
+|   `-- atlas.db          # Generated locally
 |-- prompts/
 |-- reports/
 |-- research/
@@ -1726,6 +1941,10 @@ atlas-ai/
 |   |-- test_evidence_collection.py
 |   |-- test_evidence_assessment.py
 |   |-- test_evidence_citations.py
+|   |-- test_research_memory.py
+|   |-- test_memory_services.py
+|   |-- test_memory_cli.py
+|   |-- live_memory.py
 |   `-- Other automated tests
 |-- tools/
 |-- workflows/
@@ -1796,6 +2015,23 @@ Registry consistency checks are intended to detect
 invalid or inconsistent stored records, not provide
 cryptographic authentication against malicious changes.
 
+### Research Memory Privacy
+
+Research results are temporarily retained in
+application memory until replaced or the process exits.
+
+Permanent research storage requires explicit
+user confirmation through /save.
+
+The SQLite database and exported reports are
+unencrypted local files.
+
+SQLite secure deletion is enabled, but this does
+not guarantee forensic erasure from backups,
+journals or physical storage devices.
+
+No external memory synchronisation is implemented.
+
 ## Known Limitations
 
 ### Research Limitations
@@ -1855,7 +2091,7 @@ cryptographic authentication against malicious changes.
 - Network rate limiting is process-local.
 - HTTP timeout is not a strict total execution deadline.
 - Dynamic provider rate limits are not fully integrated.
-- Retrieved academic sources are not yet persisted.
+- Retrieved academic results can be saved explicitly through research memory.
 - Automatic evidence integration remains unimplemented.
 
 ### Evidence Assessment Limitations
@@ -1871,7 +2107,21 @@ cryptographic authentication against malicious changes.
 - Citation formatting is not formal APA or IEEE.
 - Evidence assessment remains separate from the six-agent workflow.
 - Comprehensive factual accuracy evaluation remains pending.
-- Persistent research history is not yet implemented.
+- Evidence assessments can be saved explicitly through research memory.
+
+### Research Memory Limitations
+
+- Database contents and exported reports are unencrypted.
+- History search uses literal keyword matching.
+- Semantic research history search is not implemented.
+- SQLite case folding is primarily ASCII-based.
+- Restoration depends on research schema compatibility.
+- Full cross-version payload migration is not implemented.
+- Markdown exports use generic structured formatting.
+- Payload fingerprints do not provide cryptographic authentication.
+- Deleting records does not delete external copies or exports.
+- Resumed workflows are not automatically captured by research memory.
+- Comprehensive end-to-end capture testing remains pending.
 
 ### System Limitations
 
@@ -1890,7 +2140,7 @@ cryptographic authentication against malicious changes.
 - [x] v0.4 - Retrieval-augmented generation
 - [x] v0.5 - External research engine
 - [x] v0.6 - Evidence and citation verification
-- [ ] v0.7 - Persistent research memory
+- [x] v0.7 - Persistent research memory
 - [ ] v0.8 - Full-stack research dashboard
 - [ ] v0.9 - Evaluation, security and optimisation
 - [ ] v1.0 - Public release
@@ -1900,13 +2150,13 @@ cryptographic authentication against malicious changes.
 ATLAS AI is an experimental AI engineering project
 under active development.
 
-Version 0.6 introduces a unified evidence assessment
-pipeline connecting local semantic retrieval and
-external academic research discovery.
+Version 0.7 introduces persistent research memory
+through a local SQLite database.
 
-The system provides provisional claim assessments,
-validated evidence quotations and traceable citations.
+The system supports explicit research saving,
+searchable history, typed restoration, report
+exports and confirmed record deletion.
 
-The next development milestone focuses on persistent
-research memory, SQLite-backed history and restoration
-of research records.
+The next development milestone focuses on a
+full-stack research dashboard using FastAPI,
+React and TypeScript.

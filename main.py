@@ -47,6 +47,17 @@ from documents.validator import DocumentError
 from research.cli import handle_paper_search
 from evidence.cli import handle_verification
 
+from memory.cli import (
+    handle_save,
+    handle_history,
+    handle_restore,
+    handle_export,
+    handle_forget,
+    handle_memory,
+)
+
+from memory.integration import capture_research_result
+
 from retrieval.cli import (
     handle_index_build,
     handle_semantic_search,
@@ -148,6 +159,15 @@ def display_help():
     print("\nEXTERNAL RESEARCH COMMANDS")
 
     print("/papers           Discover academic research sources")
+
+    print("\nRESEARCH MEMORY COMMANDS")
+
+    print("/save             Save the latest research result")
+    print("/history          Search saved research")
+    print("/restore          Restore a saved research result")
+    print("/export           Export saved research")
+    print("/forget           Delete a saved research record")
+    print("/memory           Display research memory statistics")
 
     print("\nEVIDENCE ASSESSMENT COMMANDS")
 
@@ -349,6 +369,8 @@ def handle_research(engine):
 
     display_metadata(result)
 
+    return (StructuredAnswer.model_validate(data), validated_objective.objective)
+
 
 # =========================================
 # MODEL SWITCHING
@@ -456,6 +478,17 @@ def display_about():
     print("- Stale-index detection")
     print("- Document source traceability")
 
+    print("\nPERSISTENT RESEARCH MEMORY")
+
+    print("- SQLite-backed research history")
+    print("- Explicit research saving")
+    print("- Typed research restoration")
+    print("- Keyword and tag filtering")
+    print("- JSON and Markdown exports")
+    print("- Research record deletion")
+    print("- Database integrity checks")
+    print("- Automatic research saving disabled")
+
     print("\nEVIDENCE AND CITATION VERIFICATION")
 
     print("- Unified local and academic evidence collection")
@@ -508,7 +541,7 @@ def display_about():
     print("6. Synthesizer")
 
     print()
-    print("Development status: Evidence and citation verification")
+    print("Development status: Persistent research memory")
     print("Multi-agent orchestration: Implemented")
     print("Document intelligence: Implemented")
     print("Persistent document registry: Implemented")
@@ -670,11 +703,17 @@ def main():
 
             elif command == "/research":
 
-                handle_research(engine)
+                capture_research_result(
+                    handle_research(engine),
+                    model_name=engine.model,
+                )
 
             elif command == "/atlas":
 
-                handle_multi_agent_research(engine)
+                capture_research_result(
+                    handle_multi_agent_research(engine),
+                    model_name=engine.model,
+                )
 
             elif command == "/graph":
 
@@ -712,13 +751,43 @@ def main():
             # SEMANTIC RETRIEVAL AND RAG
             # =============================
 
+            elif command == "/save":
+
+                handle_save()
+
+            elif command == "/history":
+
+                handle_history()
+
+            elif command == "/restore":
+
+                handle_restore()
+
+            elif command == "/export":
+
+                handle_export()
+
+            elif command == "/forget":
+
+                handle_forget()
+
+            elif command == "/memory":
+
+                handle_memory()
+
             elif command == "/verify":
 
-                handle_verification(engine)
+                capture_research_result(
+                    handle_verification(engine),
+                    model_name=engine.model,
+                )
 
             elif command == "/papers":
 
-                handle_paper_search()
+                capture_research_result(
+                    handle_paper_search(),
+                    model_name=None,
+                )
 
             elif command == "/index":
 
@@ -730,7 +799,10 @@ def main():
 
             elif command == "/rag":
 
-                handle_rag_query(engine)
+                capture_research_result(
+                    handle_rag_query(engine),
+                    model_name=engine.model,
+                )
 
             # =============================
             # UNKNOWN COMMANDS AND QUERIES

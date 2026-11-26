@@ -371,6 +371,8 @@ def handle_verification(
 
         display_assessment_report(report)
 
+        return report, collection.query
+
     except (
         EvidenceCollectionError,
         ClaimAssessmentError,

@@ -18,6 +18,10 @@ class ResearchExportError(Exception):
     pass
 
 
+class ResearchExportExistsError(ResearchExportError):
+    pass
+
+
 class ResearchExporter:
 
     def __init__(
@@ -361,7 +365,7 @@ class ResearchExporter:
 
         except FileExistsError as exc:
 
-            raise ResearchExportError(
+            raise ResearchExportExistsError(
                 "An export with this filename "
                 "already exists."
             ) from exc

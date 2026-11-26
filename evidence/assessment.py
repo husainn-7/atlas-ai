@@ -345,8 +345,24 @@ Assess every evidence reference exactly once.
 Use supports only when the excerpt directly supports
 the complete claim.
 
-Use contradicts only when the excerpt directly
-conflicts with the claim.
+Use contradicts only when the excerpt explicitly
+conflicts with the claim under the same conditions.
+
+Additional information is NOT contradiction.
+Missing information is NOT contradiction.
+Different wording is NOT contradiction.
+A broader statement can support a narrower claim.
+
+Example:
+Claim: Exercise improves cardiovascular health.
+Evidence: Exercise improves cardiovascular health and endurance.
+Relation: supports.
+
+Claim: Exercise always lowers blood pressure.
+Evidence: Exercise does not always lower blood pressure.
+Relation: contradicts.
+
+When uncertain, use unclear.
 
 Use unclear when support is partial, ambiguous,
 or cannot be established.
@@ -387,7 +403,7 @@ Return only the required structured output.
 
                     schema=AssessmentDraft,
 
-                    temperature=0.1,
+                    temperature=0.0,
 
                     max_tokens=ASSESSMENT_TOKEN_BUDGET,
                 )

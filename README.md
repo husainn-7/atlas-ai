@@ -3,7 +3,7 @@
 
 ### Autonomous Research Intelligence Platform
 
-![Version](https://img.shields.io/badge/version-0.7.0-blue)
+![Version](https://img.shields.io/badge/version-0.8.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![Tests](https://img.shields.io/badge/tests-1397%20passed-brightgreen)
 ![LangGraph](https://img.shields.io/badge/orchestration-LangGraph-orange)
@@ -1629,6 +1629,411 @@ Deleting a research record does not remove
 previous exports, original documents or
 workflow checkpoints.
 
+
+## Full-Stack Research Intelligence Platform
+
+Version 0.8 introduces a unified web-based research
+environment built with React, TypeScript and FastAPI.
+
+The existing command-line interface remains available.
+
+### Platform Capabilities
+
+| Component | Implementation |
+|---|---|
+| Frontend workspaces | 10 |
+| REST API operations | 23 |
+| Research agents | 6 |
+| Automated regression tests | 1,564 |
+| Configuration categories | 11 |
+| Exposed configuration settings | 87 |
+| Local language models | Llama 3.2 1B and 3B |
+| Embedding dimensions | 384 |
+| Vector retrieval | FAISS |
+| Persistent memory | SQLite |
+| Academic providers | arXiv and Crossref |
+
+### System Architecture
+
+```mermaid
+flowchart TD
+    UI[React and TypeScript Frontend]
+    API[FastAPI REST API]
+    CLI[Command-Line Interface]
+    CORE[Research Intelligence Services]
+
+    UI <--> API
+    API --> CORE
+    CLI --> CORE
+
+    CORE --> AGENTS[Six-Agent Research Workflow]
+    CORE --> DOCS[Document Intelligence]
+    CORE --> RAG[Semantic Retrieval and RAG]
+    CORE --> EVIDENCE[Evidence Assessment]
+    CORE --> ACADEMIC[Academic Discovery]
+    CORE --> MEMORY[Research Memory]
+
+    AGENTS --> LLM[Local Ollama Inference]
+    RAG --> LLM
+    EVIDENCE --> LLM
+
+    DOCS --> REGISTRY[Local Document Registry]
+    RAG --> EMBEDDINGS[MiniLM Embeddings]
+    EMBEDDINGS --> FAISS[FAISS Vector Index]
+
+    MEMORY --> SQLITE[SQLite Database]
+    MEMORY --> EXPORTS[JSON and Markdown Exports]
+
+    ACADEMIC --> ARXIV[arXiv API]
+    ACADEMIC --> CROSSREF[Crossref API]
+```
+
+External academic searches require explicit user
+confirmation. The diagram represents logical
+component relationships rather than live telemetry.
+
+### Frontend Workspaces
+
+| Workspace | Description |
+|---|---|
+| Command Centre | Central dashboard with system information, research metrics and workspace navigation |
+| Research Studio | Structured research and multi-agent research workflow execution |
+| Agent Orchestration | Interactive agent architecture and workflow inspection |
+| Document Library | Document import, inspection, deletion and index management |
+| Semantic Retrieval | Similarity search and document-grounded generation |
+| Academic Discovery | Academic publication search through arXiv and Crossref |
+| Evidence Intelligence | Claim assessment, evidence ranking and quotation inspection |
+| Research Archive | Searchable persistent research history, restoration and report exports |
+| Diagnostics | Backend connectivity, model availability and subsystem diagnostics |
+| Configuration | Searchable, read-only backend configuration inspection |
+
+### Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite, CSS |
+| Interface icons | Lucide React |
+| Backend | Python, FastAPI, Uvicorn |
+| Validation | Pydantic |
+| Workflow orchestration | LangGraph |
+| Local inference | Ollama, Llama 3.2 |
+| Embeddings | Sentence Transformers, MiniLM |
+| Vector indexing | FAISS |
+| Document extraction | PyMuPDF |
+| Database | SQLite |
+| Academic discovery | arXiv, Crossref |
+| Testing | Pytest, FastAPI TestClient |
+| Frontend validation | ESLint, TypeScript, Vite |
+
+### Running the Web Application
+
+The following instructions describe the Windows
+development environment used during implementation.
+
+Prerequisites:
+
+- Python and the project virtual environment.
+- Installed Python dependencies.
+- Node.js and npm.
+- A locally running Ollama service.
+- The required Llama models.
+- Internet access for initial model downloads and
+  explicitly confirmed academic searches.
+
+Install the configured language models:
+
+```cmd
+ollama pull llama3.2:latest
+ollama pull llama3.2:1b
+```
+
+#### Terminal 1: Frontend
+
+From the project root:
+
+```cmd
+cd frontend
+npm ci
+npm run dev
+```
+
+#### Terminal 2: Backend
+
+From the project root:
+
+```cmd
+.venv\Scripts\activate
+python -m uvicorn backend.api:app --host 127.0.0.1 --port 8001
+```
+
+#### Application URLs
+
+| Interface | URL |
+|---|---|
+| Research dashboard | http://127.0.0.1:5173 |
+| Backend API | http://127.0.0.1:8001 |
+| Swagger documentation | http://127.0.0.1:8001/docs |
+| OpenAPI specification | http://127.0.0.1:8001/openapi.json |
+
+The Vite development server proxies API requests
+to the locally running FastAPI backend.
+
+This is a local development configuration, not a
+production deployment configuration.
+
+### REST API Reference
+
+#### System and Configuration
+
+| Method | Endpoint |
+|---|---|
+| GET | `/` |
+| GET | `/api/v1/health` |
+| GET | `/api/v1/system/info` |
+| GET | `/api/v1/system/capabilities` |
+| GET | `/api/v1/system/ollama` |
+| GET | `/api/v1/system/configuration` |
+
+#### Research
+
+| Method | Endpoint |
+|---|---|
+| POST | `/api/v1/research/structured` |
+| POST | `/api/v1/research/workflow` |
+| POST | `/api/v1/research/papers` |
+
+#### Semantic Retrieval
+
+| Method | Endpoint |
+|---|---|
+| POST | `/api/v1/retrieval/index` |
+| POST | `/api/v1/retrieval/search` |
+| POST | `/api/v1/retrieval/rag` |
+
+#### Evidence Intelligence
+
+| Method | Endpoint |
+|---|---|
+| POST | `/api/v1/evidence/assess` |
+
+#### Research Memory
+
+| Method | Endpoint |
+|---|---|
+| GET | `/api/v1/memory/stats` |
+| POST | `/api/v1/memory/save` |
+| POST | `/api/v1/memory/history` |
+| GET | `/api/v1/memory/records/{record_id}` |
+| DELETE | `/api/v1/memory/records/{record_id}` |
+| POST | `/api/v1/memory/export` |
+
+#### Document Intelligence
+
+| Method | Endpoint |
+|---|---|
+| GET | `/api/v1/documents` |
+| POST | `/api/v1/documents/import` |
+| GET | `/api/v1/documents/{document_id}` |
+| DELETE | `/api/v1/documents/{document_id}` |
+
+Interactive request schemas and validation rules
+are available through the generated Swagger
+documentation.
+
+### Example API Requests
+
+Check backend availability:
+
+```cmd
+curl http://127.0.0.1:8001/api/v1/health
+```
+
+Retrieve application configuration:
+
+```cmd
+curl http://127.0.0.1:8001/api/v1/system/configuration
+```
+
+Retrieve research memory statistics:
+
+```cmd
+curl http://127.0.0.1:8001/api/v1/memory/stats
+```
+
+Search the semantic document index:
+
+```cmd
+curl -X POST http://127.0.0.1:8001/api/v1/retrieval/search -H "Content-Type: application/json" -d "{\"query\":\"artificial intelligence in cybersecurity\",\"top_k\":5,\"minimum_score\":0.25}"
+```
+
+Semantic retrieval requires a constructed,
+current document index.
+
+### Backend Validation
+
+Version 0.8 adds automated tests for:
+
+- REST API registration.
+- Request and response validation.
+- Structured research execution.
+- Research workflow API integration.
+- Academic provider integration.
+- Retrieval and evidence endpoints.
+- Document import and deletion.
+- Upload validation and size limits.
+- Research persistence and restoration.
+- Export conflict handling.
+- Confirmation requirements.
+- Configuration consistency.
+- Read-only configuration enforcement.
+
+Run the complete regression suite:
+
+```cmd
+python -m pytest -q
+```
+
+Latest recorded complete regression result:
+
+```text
+1564 passed in 57.43s
+```
+
+Version 0.8 adds 167 tests compared with v0.7,
+including 57 configuration-specific tests.
+
+### Frontend Validation
+
+From the frontend directory:
+
+```cmd
+npm run lint
+npm run build
+```
+
+Observed frontend validation:
+
+| Check | Result |
+|---|---|
+| ESLint errors | 0 |
+| ESLint warnings | 0 |
+| TypeScript compilation | Passed |
+| Production build | Passed |
+| Workspace rendering | 10 of 10 |
+
+Automated backend tests and successful frontend
+compilation do not establish complete browser
+interaction coverage or factual accuracy.
+
+### Frontend Project Structure
+
+```text
+frontend/
+|-- public/
+|   `-- favicon.svg
+|-- src/
+|   |-- App.tsx
+|   |-- App.css
+|   |-- index.css
+|   |-- main.tsx
+|   `-- pages/
+|       |-- ResearchStudio.tsx
+|       |-- AgentOrchestration.tsx
+|       |-- DocumentLibrary.tsx
+|       |-- SemanticRetrieval.tsx
+|       |-- AcademicDiscovery.tsx
+|       |-- EvidenceIntelligence.tsx
+|       |-- ResearchArchive.tsx
+|       |-- Diagnostics.tsx
+|       `-- Configuration.tsx
+|-- index.html
+|-- package.json
+|-- package-lock.json
+|-- eslint.config.js
+|-- tsconfig.json
+`-- vite.config.ts
+```
+
+Each dedicated workspace has an associated
+stylesheet. The Command Centre is implemented
+within the main application shell.
+
+### Backend Project Structure
+
+```text
+backend/
+|-- api.py
+|-- schemas.py
+|-- research_routes.py
+|-- research_service.py
+|-- data_routes.py
+|-- data_schemas.py
+|-- data_service.py
+|-- document_routes.py
+|-- memory_routes.py
+`-- configuration_routes.py
+```
+
+### Web Application Security and Privacy
+
+- Backend services are intended for localhost use.
+- Language model inference runs through local Ollama.
+- External academic search requires confirmation.
+- Persistent research saving requires confirmation.
+- Research and document deletion require confirmation.
+- Configuration inspection is read-only.
+- Document uploads have a configured size limit.
+- Existing report exports are protected against
+  accidental overwriting.
+- Local database and vector files are not encrypted.
+- User confirmation is not equivalent to authentication.
+- The configured general request-body limit is not
+  enforced through global request-size middleware.
+- Production authentication, authorisation and
+  deployment security remain future work.
+
+Do not expose the development backend directly
+to an untrusted network.
+
+### Current Full-Stack Limitations
+
+- Local language model performance depends on
+  available CPU, memory and GPU resources.
+- Long research workflows may require substantial
+  execution time.
+- Small language models can misclassify evidence.
+- Exact quotations do not establish factual entailment.
+- Academic API availability depends on external
+  providers and their rate limits.
+- Full index rebuilding is required following
+  document registry changes.
+- Research memory exports are written to the local
+  backend reports directory.
+- Configuration changes are not supported through
+  the browser.
+- Workflow checkpoint recovery remains available
+  through the command-line interface.
+- Comprehensive automated browser testing remains
+  pending.
+- Fresh-machine installation and production
+  deployment have not been comprehensively validated.
+
+### Version 0.8 Development Summary
+
+Version 0.8 integrates the existing research,
+document, retrieval, evidence and persistence
+subsystems into a unified full-stack application.
+
+The release includes a REST API, ten interactive
+workspaces, local model diagnostics, read-only
+configuration inspection and expanded automated
+regression coverage.
+
+The next milestone focuses on security hardening,
+evidence evaluation, performance optimisation
+and operational reliability.
+
+
 ## Automated Testing
 
 ATLAS AI uses automated regression testing to validate
@@ -1641,10 +2046,10 @@ Run the complete test suite:
 python -m pytest tests -q
 ```
 
-Latest observed regression result during v0.7 development:
+Latest observed regression result during v0.8 development:
 
 ```text
-1397 passed in 22.85s
+1564 passed in 57.43s
 ```
 
 ### Test Growth
@@ -1657,6 +2062,7 @@ Latest observed regression result during v0.7 development:
 | v0.5 | 1,165 |
 | v0.6 | 1,276 |
 | v0.7 | 1,397 |
+| v0.8 | 1,564 |
 
 Version 0.3 introduced 72 additional automated tests.
 
@@ -2141,22 +2547,44 @@ No external memory synchronisation is implemented.
 - [x] v0.5 - External research engine
 - [x] v0.6 - Evidence and citation verification
 - [x] v0.7 - Persistent research memory
-- [ ] v0.8 - Full-stack research dashboard
+- [x] v0.8 - Full-stack research dashboard
 - [ ] v0.9 - Evaluation, security and optimisation
 - [ ] v1.0 - Public release
+
 
 ## Development Status
 
 ATLAS AI is an experimental AI engineering project
 under active development.
 
-Version 0.7 introduces persistent research memory
-through a local SQLite database.
+**Current version: 0.8.0**
 
-The system supports explicit research saving,
-searchable history, typed restoration, report
-exports and confirmed record deletion.
-
-The next development milestone focuses on a
-full-stack research dashboard using FastAPI,
+Version 0.8 introduces a complete local full-stack
+research intelligence environment using FastAPI,
 React and TypeScript.
+
+The platform combines six-agent research orchestration,
+document intelligence, semantic retrieval, academic
+discovery, evidence assessment and persistent research
+memory through ten frontend workspaces.
+
+The current implementation includes 23 REST API
+operations and 1,564 passing automated regression tests.
+
+Research outputs remain independently unverified.
+The application is not intended to provide guaranteed
+factual conclusions or production-grade security.
+
+The next development milestone, v0.9, focuses on:
+
+- Security hardening.
+- Evidence assessment accuracy.
+- Natural language inference evaluation.
+- Retrieval performance benchmarking.
+- Resource optimisation.
+- API reliability.
+- Frontend interaction testing.
+- Installation reproducibility.
+
+Version 1.0 will focus on public release preparation,
+installation documentation and portfolio presentation.

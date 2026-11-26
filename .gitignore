@@ -58,3 +58,21 @@ Thumbs.db
 # Temporary files
 *.bak
 *.tmp
+
+# TypeScript and frontend build caches
+*.tsbuildinfo
+.vite/
+.eslintcache
+
+# Local frontend configuration
+*.local
+
+# Python tooling caches
+.mypy_cache/
+.ruff_cache/
+
+# Generated vector index
+atlas_vectors.npz
+
+# Test and build artefacts
+frontend/coverage/

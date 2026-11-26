@@ -8,7 +8,7 @@ from pathlib import Path
 
 APP_NAME = "ATLAS AI"
 
-APP_VERSION = "0.7.0"
+APP_VERSION = "0.8.0"
 
 APP_DESCRIPTION = (
     "Autonomous Research Intelligence Platform"

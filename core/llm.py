@@ -16,6 +16,7 @@ from core.config import (
     OLLAMA_BASE_URL,
     PRIMARY_MODEL,
     OLLAMA_TIMEOUT,
+    OLLAMA_KEEP_ALIVE,
     HEALTH_CHECK_TIMEOUT,
     DEFAULT_TEMPERATURE,
     MAX_OUTPUT_TOKENS,
@@ -249,6 +250,7 @@ class LLMEngine:
                     messages=messages,
                     options=options,
                     stream=False,
+                    keep_alive=OLLAMA_KEEP_ALIVE,
                 )
 
                 content = response.message.content
@@ -371,6 +373,7 @@ class LLMEngine:
                     format=json_schema,
                     options=options,
                     stream=False,
+                    keep_alive=OLLAMA_KEEP_ALIVE,
                 )
 
                 total_prompt_tokens += (

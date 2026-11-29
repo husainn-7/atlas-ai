@@ -50,6 +50,9 @@ LIGHTWEIGHT_MODEL = "llama3.2:1b"
 
 OLLAMA_TIMEOUT = 300
 
+# Release idle Ollama models after one minute.
+OLLAMA_KEEP_ALIVE = "60s"
+
 HEALTH_CHECK_TIMEOUT = 5
 
 

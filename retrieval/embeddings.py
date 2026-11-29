@@ -104,6 +104,10 @@ class EmbeddingEngine:
 
         return self._model is not None
 
+    def unload_model(self):
+        """Release the cached embedding model reference."""
+        self._model = None
+
     def load_model(self):
 
         if self._model is not None:

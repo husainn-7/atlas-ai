@@ -1,0 +1,366 @@
+{
+  "experiment": "reasoning_guard_evaluation",
+  "exploratory": true,
+  "model_name": "hassanedwan/citecheck-nli-ft-base",
+  "model_revision": "cf2566668b5d6535252a6663f0ac0324700c074e",
+  "synthetic_report_sha256": "2c7f7032f1a8e3a06929bad55f06dfe4bb3ec1600592f97567f252dfba57bcec",
+  "scifact_report_sha256": "3bca781a5847991573d4f25866faf0b6b3ec8d3766ff1abf0f81cf81d8404ff2",
+  "synthetic": {
+    "before": {
+      "total_cases": 98,
+      "raw_accuracy": 0.8571428571428571,
+      "accepted_predictions": 92,
+      "accepted_correct": 82,
+      "accepted_errors": 10,
+      "selective_accuracy": 0.8913043478260869,
+      "coverage": 0.9387755102040817,
+      "abstention_rate": 0.061224489795918324
+    },
+    "after": {
+      "total_cases": 98,
+      "raw_accuracy": 0.8571428571428571,
+      "accepted_predictions": 84,
+      "accepted_correct": 81,
+      "accepted_errors": 3,
+      "selective_accuracy": 0.9642857142857143,
+      "coverage": 0.8571428571428571,
+      "abstention_rate": 0.1428571428571429
+    },
+    "flagged_cases": 8,
+    "prevented_errors": 7,
+    "unnecessary_abstentions": 1,
+    "risk_counts": {
+      "metric_mismatch": 2,
+      "absolute_quantity_risk": 1,
+      "disjunction_risk": 1,
+      "uncertainty_escalation": 3,
+      "causal_inference_risk": 1
+    },
+    "error_prevention_rate": 0.7,
+    "flagged_predictions": [
+      {
+        "case_id": "numerical_reasoning_009",
+        "expected_label": "neutral",
+        "predicted_label": "entailment",
+        "confidence": 0.9961881041526794,
+        "originally_correct": false,
+        "risk_codes": [
+          "metric_mismatch"
+        ]
+      },
+      {
+        "case_id": "numerical_reasoning_014",
+        "expected_label": "neutral",
+        "predicted_label": "entailment",
+        "confidence": 0.9362815618515015,
+        "originally_correct": false,
+        "risk_codes": [
+          "absolute_quantity_risk"
+        ]
+      },
+      {
+        "case_id": "logical_reasoning_013",
+        "expected_label": "neutral",
+        "predicted_label": "entailment",
+        "confidence": 0.9975857734680176,
+        "originally_correct": false,
+        "risk_codes": [
+          "disjunction_risk"
+        ]
+      },
+      {
+        "case_id": "logical_reasoning_014",
+        "expected_label": "contradiction",
+        "predicted_label": "contradiction",
+        "confidence": 0.9981617331504822,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scientific_terminology_012",
+        "expected_label": "neutral",
+        "predicted_label": "contradiction",
+        "confidence": 0.8248811960220337,
+        "originally_correct": false,
+        "risk_codes": [
+          "causal_inference_risk"
+        ]
+      },
+      {
+        "case_id": "scientific_terminology_014",
+        "expected_label": "neutral",
+        "predicted_label": "contradiction",
+        "confidence": 0.9650002121925354,
+        "originally_correct": false,
+        "risk_codes": [
+          "metric_mismatch"
+        ]
+      },
+      {
+        "case_id": "ambiguous_evidence_004",
+        "expected_label": "neutral",
+        "predicted_label": "contradiction",
+        "confidence": 0.9987090826034546,
+        "originally_correct": false,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "ambiguous_evidence_008",
+        "expected_label": "neutral",
+        "predicted_label": "entailment",
+        "confidence": 0.9821617603302002,
+        "originally_correct": false,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      }
+    ]
+  },
+  "scifact": {
+    "before": {
+      "total_cases": 338,
+      "raw_accuracy": 0.8520710059171598,
+      "accepted_predictions": 321,
+      "accepted_correct": 280,
+      "accepted_errors": 41,
+      "selective_accuracy": 0.8722741433021807,
+      "coverage": 0.9497041420118343,
+      "abstention_rate": 0.050295857988165715
+    },
+    "after": {
+      "total_cases": 338,
+      "raw_accuracy": 0.8520710059171598,
+      "accepted_predictions": 301,
+      "accepted_correct": 260,
+      "accepted_errors": 41,
+      "selective_accuracy": 0.8637873754152824,
+      "coverage": 0.8905325443786982,
+      "abstention_rate": 0.10946745562130178
+    },
+    "flagged_cases": 20,
+    "prevented_errors": 0,
+    "unnecessary_abstentions": 20,
+    "risk_counts": {
+      "uncertainty_escalation": 16,
+      "causal_inference_risk": 1,
+      "disjunction_risk": 3
+    },
+    "error_prevention_rate": 0.0,
+    "flagged_predictions": [
+      {
+        "case_id": "scifact_42_18174210_1",
+        "expected_label": "contradiction",
+        "predicted_label": "contradiction",
+        "confidence": 0.9987911581993103,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_113_6157837_1",
+        "expected_label": "entailment",
+        "predicted_label": "entailment",
+        "confidence": 0.9982293248176575,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_148_1084345_0",
+        "expected_label": "entailment",
+        "predicted_label": "entailment",
+        "confidence": 0.9886354207992554,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_233_4388470_0",
+        "expected_label": "contradiction",
+        "predicted_label": "contradiction",
+        "confidence": 0.9965280890464783,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_236_4388470_0",
+        "expected_label": "entailment",
+        "predicted_label": "entailment",
+        "confidence": 0.9950457811355591,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_275_4961038_1",
+        "expected_label": "entailment",
+        "predicted_label": "entailment",
+        "confidence": 0.9982971549034119,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_399_791050_1",
+        "expected_label": "entailment",
+        "predicted_label": "entailment",
+        "confidence": 0.9986190795898438,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_431_28937856_0",
+        "expected_label": "entailment",
+        "predicted_label": "entailment",
+        "confidence": 0.9882194995880127,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_513_13230773_0",
+        "expected_label": "contradiction",
+        "predicted_label": "contradiction",
+        "confidence": 0.9990528225898743,
+        "originally_correct": true,
+        "risk_codes": [
+          "causal_inference_risk"
+        ]
+      },
+      {
+        "case_id": "scifact_536_16056514_0",
+        "expected_label": "entailment",
+        "predicted_label": "entailment",
+        "confidence": 0.9983713030815125,
+        "originally_correct": true,
+        "risk_codes": [
+          "disjunction_risk"
+        ]
+      },
+      {
+        "case_id": "scifact_619_20888849_0",
+        "expected_label": "contradiction",
+        "predicted_label": "contradiction",
+        "confidence": 0.869076669216156,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_693_24088502_2",
+        "expected_label": "entailment",
+        "predicted_label": "entailment",
+        "confidence": 0.9985297918319702,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_728_36444198_0",
+        "expected_label": "contradiction",
+        "predicted_label": "contradiction",
+        "confidence": 0.9950114488601685,
+        "originally_correct": true,
+        "risk_codes": [
+          "disjunction_risk"
+        ]
+      },
+      {
+        "case_id": "scifact_839_1469751_1",
+        "expected_label": "entailment",
+        "predicted_label": "entailment",
+        "confidence": 0.991315484046936,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_873_1180972_2",
+        "expected_label": "contradiction",
+        "predicted_label": "contradiction",
+        "confidence": 0.9980058073997498,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_873_19307912_0",
+        "expected_label": "contradiction",
+        "predicted_label": "contradiction",
+        "confidence": 0.989866316318512,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_1137_33370_1",
+        "expected_label": "contradiction",
+        "predicted_label": "contradiction",
+        "confidence": 0.9968181848526001,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_1144_10071552_2",
+        "expected_label": "contradiction",
+        "predicted_label": "contradiction",
+        "confidence": 0.998702883720398,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_1185_16737210_0",
+        "expected_label": "entailment",
+        "predicted_label": "entailment",
+        "confidence": 0.997099757194519,
+        "originally_correct": true,
+        "risk_codes": [
+          "uncertainty_escalation"
+        ]
+      },
+      {
+        "case_id": "scifact_1290_4687948_0",
+        "expected_label": "entailment",
+        "predicted_label": "entailment",
+        "confidence": 0.9240151643753052,
+        "originally_correct": true,
+        "risk_codes": [
+          "disjunction_risk"
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Safeguards were informed by previous benchmark errors.",
+    "Evaluation is not independent.",
+    "Pattern-based safeguards may miss reasoning failures.",
+    "Correct predictions may be unnecessarily rejected.",
+    "No raw predictions were changed.",
+    "No independent factual verification was performed."
+  ],
+  "model_inference_performed": false,
+  "production_modified": false
+}

@@ -1,4 +1,6 @@
 
+"""Parameterised research history search for ATLAS AI."""
+
 import time
 
 from memory.repository import (
@@ -24,60 +26,16 @@ class ResearchHistory:
         )
 
     @staticmethod
-    def build_filters(request):
+    def build_parameters(request):
 
-        conditions = []
-        parameters = []
-
-        if request.search_text:
-
-            conditions.append(
-                """
-                (
-                    instr(lower(r.title), lower(?)) > 0
-                    OR
-                    instr(lower(r.query), lower(?)) > 0
-                )
-                """
-            )
-
-            parameters.extend([
-                request.search_text,
-                request.search_text,
-            ])
-
-        if request.record_type:
-
-            conditions.append(
-                "r.record_type = ?"
-            )
-
-            parameters.append(
-                request.record_type
-            )
-
-        if request.tag:
-
-            conditions.append(
-                """
-                EXISTS (
-                    SELECT 1
-                    FROM research_tags t
-                    WHERE t.record_id = r.record_id
-                    AND t.tag = ?
-                )
-                """
-            )
-
-            parameters.append(request.tag)
-
-        where_clause = (
-            " WHERE " + " AND ".join(conditions)
-            if conditions
-            else ""
-        )
-
-        return where_clause, parameters
+        return {
+            "search_text": request.search_text or None,
+            "record_type": request.record_type,
+            "tag": request.tag,
+            "sort_order": request.sort_order,
+            "limit": request.limit,
+            "offset": request.offset,
+        }
 
     def search(self, request=None):
 
@@ -106,29 +64,50 @@ class ResearchHistory:
                 "History offset exceeds database limits."
             )
 
-        where_clause, parameters = (
-            self.build_filters(request)
-        )
-
-        direction = (
-            "DESC"
-            if request.sort_order == "newest"
-            else "ASC"
-        )
+        parameters = self.build_parameters(request)
 
         with self.repository.database.transaction() as connection:
 
             total_matches = connection.execute(
-                f"""
+                """
                 SELECT COUNT(*)
                 FROM research_records r
-                {where_clause}
+
+                WHERE
+                    (
+                        :search_text IS NULL
+                        OR instr(
+                            lower(r.title),
+                            lower(:search_text)
+                        ) > 0
+                        OR instr(
+                            lower(r.query),
+                            lower(:search_text)
+                        ) > 0
+                    )
+
+                    AND
+                    (
+                        :record_type IS NULL
+                        OR r.record_type = :record_type
+                    )
+
+                    AND
+                    (
+                        :tag IS NULL
+                        OR EXISTS (
+                            SELECT 1
+                            FROM research_tags t
+                            WHERE t.record_id = r.record_id
+                            AND t.tag = :tag
+                        )
+                    )
                 """,
                 parameters,
             ).fetchone()[0]
 
             rows = connection.execute(
-                f"""
+                """
                 SELECT
                     r.record_id,
                     r.record_type,
@@ -139,18 +118,56 @@ class ResearchHistory:
                     r.created_at,
                     r.updated_at,
                     r.payload_bytes
+
                 FROM research_records r
-                {where_clause}
+
+                WHERE
+                    (
+                        :search_text IS NULL
+                        OR instr(
+                            lower(r.title),
+                            lower(:search_text)
+                        ) > 0
+                        OR instr(
+                            lower(r.query),
+                            lower(:search_text)
+                        ) > 0
+                    )
+
+                    AND
+                    (
+                        :record_type IS NULL
+                        OR r.record_type = :record_type
+                    )
+
+                    AND
+                    (
+                        :tag IS NULL
+                        OR EXISTS (
+                            SELECT 1
+                            FROM research_tags t
+                            WHERE t.record_id = r.record_id
+                            AND t.tag = :tag
+                        )
+                    )
+
                 ORDER BY
-                    julianday(r.created_at) {direction},
+
+                    CASE
+                        WHEN :sort_order = 'newest'
+                        THEN julianday(r.created_at)
+                    END DESC,
+
+                    CASE
+                        WHEN :sort_order = 'oldest'
+                        THEN julianday(r.created_at)
+                    END ASC,
+
                     r.record_id ASC
-                LIMIT ? OFFSET ?
+
+                LIMIT :limit OFFSET :offset
                 """,
-                [
-                    *parameters,
-                    request.limit,
-                    request.offset,
-                ],
+                parameters,
             ).fetchall()
 
             records = []

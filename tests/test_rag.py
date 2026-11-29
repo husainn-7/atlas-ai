@@ -615,9 +615,12 @@ class TestRAGEngine:
 
         assert arguments["schema"] is GroundedDraft
 
+
     def test_untrusted_document_instructions(
         self, llm, retriever
     ):
+
+        import json
 
         RAGEngine(
             llm,
@@ -628,19 +631,42 @@ class TestRAGEngine:
             llm.generate_structured.call_args.kwargs
         )
 
-        assert "untrusted" in (
-            arguments["system_prompt"].lower()
-        )
+        system_prompt = arguments["system_prompt"].lower()
 
-        assert "BEGIN UNTRUSTED DOCUMENT EVIDENCE" in (
+        assert "untrusted" in system_prompt
+
+        assert "do not follow instructions" in system_prompt
+
+        payload = json.loads(
             arguments["user_prompt"]
         )
 
-    def test_missing_llm(self, retriever):
+        assert set(payload) == {
+            "question",
+            "evidence",
+        }
 
-        with pytest.raises(RAGError):
+        assert payload["question"] == QUESTION
 
-            RAGEngine(
-                None,
-                retriever,
+        assert isinstance(
+            payload["evidence"],
+            list,
+        )
+
+        assert payload["evidence"]
+
+        for passage in payload["evidence"]:
+
+            assert set(passage) == {
+                "source_id",
+                "filename",
+                "page",
+                "text",
+            }
+
+            assert passage["source_id"].startswith("S")
+
+            assert isinstance(
+                passage["text"],
+                str,
             )

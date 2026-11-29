@@ -395,6 +395,11 @@ function EvidenceCard({
   );
 }
 
+type AssessmentMethod = "nli" | "llm";
+
+const NLI_MODEL_NAME =
+  "cross-encoder/nli-MiniLM2-L6-H768";
+
 export default function EvidenceIntelligence() {
   const [claim, setClaim] = useState("");
 
@@ -404,12 +409,21 @@ export default function EvidenceIntelligence() {
   const [model, setModel] =
     useState<ModelMode>("primary");
 
+  const [assessmentMethod, setAssessmentMethod] =
+    useState<AssessmentMethod>("nli");
+
+  const [usedMethod, setUsedMethod] =
+    useState<AssessmentMethod | null>(null);
+
   const [academicQuery, setAcademicQuery] = useState("");
 
   const [confirmed, setConfirmed] = useState(false);
 
   const [externalConfirmed, setExternalConfirmed] =
     useState(false);
+
+  const [nliProfile, setNliProfile] =
+    useState<"lightweight" | "scientific">("lightweight");
 
   const [busy, setBusy] = useState(false);
 
@@ -419,7 +433,7 @@ export default function EvidenceIntelligence() {
     useState<EvidenceReport | null>(null);
 
   const [usedModel, setUsedModel] =
-    useState<ModelMode | null>(null);
+    useState<string | null>(null);
 
   const [requestDuration, setRequestDuration] =
     useState<number | null>(null);
@@ -440,12 +454,14 @@ export default function EvidenceIntelligence() {
     claim.trim().length >= 1 &&
     claim.trim().length <= 1000;
 
+  const effectiveAcademicQuery =
+    academicQuery.trim() || claim.trim();
+
   const validAcademicQuery =
     !needsExternalConsent ||
-    academicQuery.trim().length === 0 ||
     (
-      academicQuery.trim().length >= 3 &&
-      academicQuery.trim().length <= 500
+      effectiveAcademicQuery.length >= 3 &&
+      effectiveAcademicQuery.length <= 500
     );
 
   const canSubmit =
@@ -502,6 +518,8 @@ export default function EvidenceIntelligence() {
     setClaim("");
     setSource("local");
     setModel("primary");
+    setAssessmentMethod("nli");
+    setNliProfile("lightweight");
     setAcademicQuery("");
     setConfirmed(false);
     setExternalConfirmed(false);
@@ -510,6 +528,7 @@ export default function EvidenceIntelligence() {
     setSavedId("");
     setSaveError("");
     setUsedModel(null);
+    setUsedMethod(null);
     setRequestDuration(null);
     setEvidenceFilter("all");
   }
@@ -527,15 +546,31 @@ export default function EvidenceIntelligence() {
     setSavedId("");
     setSaveError("");
     setUsedModel(null);
+    setUsedMethod(null);
     setRequestDuration(null);
     setEvidenceFilter("all");
 
     const selectedModel = model;
+    const selectedMethod = assessmentMethod;
+    const selectedProfile = nliProfile;
+
+    const selectedModelName =
+      selectedMethod === "nli"
+        ? (
+            selectedProfile === "scientific"
+              ? "hassanedwan/citecheck-nli-ft-base"
+              : NLI_MODEL_NAME
+          )
+        : MODEL_NAMES[selectedModel];
 
     const payload: Record<string, unknown> = {
       claim: claim.trim(),
       source,
       model: selectedModel,
+      assessment_method: selectedMethod,
+      nli_profile: selectedMethod === "nli"
+        ? selectedProfile
+        : "lightweight",
       confirmed: true,
       external_confirmed:
         needsExternalConsent && externalConfirmed,
@@ -569,7 +604,8 @@ export default function EvidenceIntelligence() {
       }
 
       setReport(result);
-      setUsedModel(selectedModel);
+      setUsedModel(selectedModelName);
+      setUsedMethod(selectedMethod);
     } catch (requestError) {
       setError(
         requestError instanceof Error
@@ -586,7 +622,13 @@ export default function EvidenceIntelligence() {
   }
 
   async function saveAssessment() {
-    if (!report || !usedModel || saving || savedId) {
+    if (
+      !report ||
+      !usedModel ||
+      !usedMethod ||
+      saving ||
+      savedId
+    ) {
       return;
     }
 
@@ -601,8 +643,12 @@ export default function EvidenceIntelligence() {
           query: report.query,
           title: `Evidence: ${report.query.slice(0, 200)}`,
           payload: report,
-          tags: ["evidence", "claim-assessment"],
-          model_name: MODEL_NAMES[usedModel],
+          tags: [
+            "evidence",
+            "claim-assessment",
+            usedMethod,
+          ],
+          model_name: usedModel,
           confirmed: true,
         },
       );
@@ -785,53 +831,155 @@ export default function EvidenceIntelligence() {
             )}
 
             <div className="ei-field">
-              <label htmlFor="ei-model">
+              <label htmlFor="ei-assessment-method">
                 <Brain size={16} />
-                Assessment model
+                Assessment method
               </label>
 
               <select
-                id="ei-model"
-                value={model}
+                id="ei-assessment-method"
+                value={assessmentMethod}
                 disabled={busy || saving}
                 onChange={(event) => {
-                  setModel(
-                    event.target.value as ModelMode,
+                  setAssessmentMethod(
+                    event.target.value as AssessmentMethod,
                   );
-
                   invalidateConsent();
                 }}
               >
-                <option value="primary">
-                  Primary — Llama 3.2 3B
+                <option value="nli">
+                  Semantic NLI - Recommended
                 </option>
 
-                <option value="light">
-                  Lightweight — Llama 3.2 1B
+                <option value="llm">
+                  Generative LLM assessment
                 </option>
               </select>
 
-              {model === "primary" ? (
+              {assessmentMethod === "nli" ? (
                 <div className="ei-model-note">
                   <Info size={15} />
 
                   <span>
-                    Recommended after the initial model
-                    comparison. Local inference may be slow.
+                    Dedicated local NLI inference on your CPU.
+                    Uses confidence-based abstention without
+                    automatic generative fallback.
+                    The first request may require model loading.
                   </span>
                 </div>
               ) : (
-                <div className="ei-model-note ei-model-warning">
-                  <AlertTriangle size={15} />
+                <div className="ei-model-note">
+                  <Info size={15} />
 
                   <span>
-                    Faster model with observed logical
-                    classification errors. Review its
-                    judgments carefully.
+                    Uses a local generative language model.
+                    Inference may take several minutes.
                   </span>
                 </div>
               )}
             </div>
+
+            {assessmentMethod === "llm" ? (
+              <div className="ei-field">
+                <label htmlFor="ei-model">
+                  <Brain size={16} />
+                  Assessment model
+                </label>
+
+                <select
+                  id="ei-model"
+                  value={model}
+                  disabled={busy || saving}
+                  onChange={(event) => {
+                    setModel(
+                      event.target.value as ModelMode,
+                    );
+
+                    invalidateConsent();
+                  }}
+                >
+                  <option value="primary">
+                    Primary — Llama 3.2 3B
+                  </option>
+
+                  <option value="light">
+                    Lightweight — Llama 3.2 1B
+                  </option>
+                </select>
+
+                {model === "primary" ? (
+                  <div className="ei-model-note">
+                    <Info size={15} />
+
+                    <span>
+                      Recommended after the initial model
+                      comparison. Local inference may be slow.
+                    </span>
+                  </div>
+                ) : (
+                  <div className="ei-model-note ei-model-warning">
+                    <AlertTriangle size={15} />
+
+                    <span>
+                      Faster model with observed logical
+                      classification errors. Review its
+                      judgments carefully.
+                    </span>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="ei-field">
+                <label htmlFor="ei-nli-profile">
+                  <Brain size={16} />
+                  Semantic inference model
+                </label>
+
+                <select
+                  id="ei-nli-profile"
+                  value={nliProfile}
+                  disabled={busy || saving}
+                  onChange={(event) => {
+                    setNliProfile(
+                      event.target.value as
+                        "lightweight" | "scientific",
+                    );
+                    invalidateConsent();
+                  }}
+                >
+                  <option value="lightweight">
+                    Lightweight - MiniLM2
+                  </option>
+
+                  <option value="scientific">
+                    Scientific - CiteCheck
+                  </option>
+                </select>
+
+                <div className="ei-model-note">
+                  <Info size={15} />
+
+                  <span>
+                    {nliProfile === "scientific"
+                      ? "Scientific-domain NLI. Higher memory requirements and improved SciFact development-set performance."
+                      : "Lightweight general-purpose NLI. Faster inference but limited scientific classification reliability."}
+                  </span>
+                </div>
+
+                <p className="ei-help">
+                  Switching profiles may require unloading
+                  and loading local model weights.
+                  Neither profile independently verifies
+                  factual truth.
+                </p>
+
+                <p className="ei-help">
+                  Evidence exceeding 700 characters
+                  may be skipped to preserve complete
+                  quotations without silent truncation.
+                </p>
+              </div>
+            )}
 
             <div className="ei-consent-section">
               <label className="ei-consent">
@@ -923,9 +1071,10 @@ export default function EvidenceIntelligence() {
               </div>
 
               <small>
-                Local model inference can take several
-                minutes. Avoid navigating away while the
-                request is running.
+                {assessmentMethod === "nli"
+                  ? "Semantic inference is designed for fast local classification. Initial model loading and evidence retrieval may take longer."
+                  : "Generative model inference can take several minutes."}
+                {" Avoid navigating away while the request is running."}
               </small>
             </section>
           )}
@@ -1017,7 +1166,11 @@ export default function EvidenceIntelligence() {
                 </div>
 
                 <div className="ei-explanation">
-                  <h3>Model explanation</h3>
+                  <h3>
+                    {usedMethod === "nli"
+                      ? "Semantic assessment summary"
+                      : "Model explanation"}
+                  </h3>
                   <p>{assessment.explanation}</p>
                 </div>
               </section>
@@ -1120,12 +1273,14 @@ export default function EvidenceIntelligence() {
                   </div>
 
                   <div>
-                    <span>Model used</span>
+                    <span>
+                      {usedMethod === "nli"
+                        ? "Requested NLI model"
+                        : "Generative model"}
+                    </span>
 
                     <strong className="ei-model-value">
-                      {usedModel
-                        ? MODEL_NAMES[usedModel]
-                        : "Unknown"}
+                      {usedModel ?? "Unknown"}
                     </strong>
                   </div>
                 </div>

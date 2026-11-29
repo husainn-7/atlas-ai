@@ -76,3 +76,9 @@ atlas_vectors.npz
 
 # Test and build artefacts
 frontend/coverage/
+
+# Security auditing environment
+.venv-security/
+
+# External benchmark source datasets
+benchmarks/datasets/scifact/

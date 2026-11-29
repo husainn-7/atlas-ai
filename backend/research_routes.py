@@ -169,6 +169,13 @@ def create_research_router(service=None):
                 confirmed=True,
             )
 
+        except ResearchBusyError as exc:
+
+            raise HTTPException(
+                status_code=409,
+                detail=str(exc),
+            )
+
         except (
             AcademicSearchError,
             ResearchServiceError,

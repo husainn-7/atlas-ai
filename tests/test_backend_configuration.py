@@ -317,3 +317,88 @@ def test_configuration_response_stable(client):
     assert first.status_code == 200
     assert second.status_code == 200
     assert first.json() == second.json()
+
+
+# =========================================
+# REQUEST SECURITY CONFIGURATION
+# =========================================
+
+class TestRequestSecurityConfiguration:
+
+    @staticmethod
+    def get_backend_configuration():
+
+        from fastapi.testclient import TestClient
+        from backend.api import app
+
+        with TestClient(app) as client:
+
+            response = client.get(
+                "/api/v1/system/configuration"
+            )
+
+            assert response.status_code == 200
+
+            return response.json()["backend"]
+
+    def test_request_body_limit_enforced(self):
+
+        backend = self.get_backend_configuration()
+
+        assert backend["request_body_limit_enforced"] is True
+
+    def test_default_request_body_limit(self):
+
+        from core.config import MAX_REQUEST_BODY_BYTES
+
+        backend = self.get_backend_configuration()
+
+        assert (
+            backend["configured_request_body_limit_bytes"]
+            == MAX_REQUEST_BODY_BYTES
+            == 1024 * 1024
+        )
+
+    def test_document_request_body_limit(self):
+
+        from backend.security import DOCUMENT_REQUEST_LIMIT
+
+        backend = self.get_backend_configuration()
+
+        assert (
+            backend["document_request_limit_bytes"]
+            == DOCUMENT_REQUEST_LIMIT
+            == 20 * 1024 * 1024
+        )
+
+    def test_memory_request_body_limit(self):
+
+        from backend.security import MEMORY_REQUEST_LIMIT
+
+        backend = self.get_backend_configuration()
+
+        assert (
+            backend["memory_request_limit_bytes"]
+            == MEMORY_REQUEST_LIMIT
+            == 12 * 1024 * 1024
+        )
+
+    def test_memory_request_allows_serialisation_overhead(self):
+
+        from memory.config import MAX_RECORD_BYTES
+
+        backend = self.get_backend_configuration()
+
+        assert (
+            backend["memory_request_limit_bytes"]
+            > MAX_RECORD_BYTES
+        )
+
+    def test_document_limit_exceeds_default_limit(self):
+
+        backend = self.get_backend_configuration()
+
+        assert (
+            backend["document_request_limit_bytes"]
+            > backend["configured_request_body_limit_bytes"]
+        )

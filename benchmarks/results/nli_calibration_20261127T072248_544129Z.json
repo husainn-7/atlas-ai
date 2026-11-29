@@ -1,0 +1,1310 @@
+{
+  "report_schema_version": "1.0.0",
+  "benchmark_name": "ATLAS AI Scientific NLI Benchmark",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "d57e9c0627f319952530097c9af3584cf1d98e70d4fbb144a35f73ae80f061da",
+  "dataset_source": "synthetic",
+  "independently_reviewed": false,
+  "created_at": "2026-11-27T07:22:48.455899+00:00",
+  "split": "calibration",
+  "model": {
+    "name": "cross-encoder/nli-MiniLM2-L6-H768",
+    "device": "cpu",
+    "minimum_confidence": 0.8,
+    "minimum_margin": 0.15
+  },
+  "environment": {
+    "python_version": "3.12.4",
+    "operating_system": "Windows",
+    "architecture": "AMD64",
+    "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "device": "cpu",
+    "dependencies": {
+      "torch": "2.15.0+cpu",
+      "transformers": "5.24.1",
+      "sentence-transformers": "6.3.0",
+      "huggingface-hub": "2.4.0",
+      "safetensors": "0.8.0",
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4"
+    }
+  },
+  "execution": {
+    "batch_size": 1,
+    "warmup_cases": 1,
+    "model_load_seconds": 11.903053400019417,
+    "warmup_seconds": 0.043867900007171556,
+    "inference_loop_seconds": 1.5484321999829262,
+    "total_execution_seconds": 13.495823900011601
+  },
+  "summary": {
+    "total_cases": 42,
+    "raw_correct_predictions": 36,
+    "accepted_predictions": 33,
+    "accepted_correct_predictions": 30,
+    "uncertain_predictions": 9,
+    "raw_accuracy": 0.8571428571428571,
+    "selective_accuracy": 0.9090909090909091,
+    "coverage": 0.7857142857142857,
+    "abstention_rate": 0.21428571428571427,
+    "macro_precision": 0.8650793650793651,
+    "macro_recall": 0.868149824032177,
+    "macro_f1": 0.8609875169941911,
+    "per_class": {
+      "entailment": {
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666,
+        "f1_score": 0.9166666666666666,
+        "support": 12
+      },
+      "contradiction": {
+        "precision": 0.75,
+        "recall": 0.9230769230769231,
+        "f1_score": 0.8275862068965517,
+        "support": 13
+      },
+      "neutral": {
+        "precision": 0.9285714285714286,
+        "recall": 0.7647058823529411,
+        "f1_score": 0.8387096774193549,
+        "support": 17
+      }
+    },
+    "latency": {
+      "minimum_seconds": 0.029449099994963035,
+      "maximum_seconds": 0.06680060000508092,
+      "mean_seconds": 0.036821326188233104,
+      "p50_seconds": 0.035931749996962026,
+      "p95_seconds": 0.041817429996444846
+    }
+  },
+  "raw_confusion_matrix": {
+    "entailment": {
+      "entailment": 11,
+      "contradiction": 1,
+      "neutral": 0
+    },
+    "contradiction": {
+      "entailment": 0,
+      "contradiction": 12,
+      "neutral": 1
+    },
+    "neutral": {
+      "entailment": 1,
+      "contradiction": 3,
+      "neutral": 13
+    }
+  },
+  "selective_confusion_matrix": {
+    "entailment": {
+      "entailment": 7,
+      "contradiction": 1,
+      "neutral": 0,
+      "uncertain": 4
+    },
+    "contradiction": {
+      "entailment": 0,
+      "contradiction": 11,
+      "neutral": 0,
+      "uncertain": 2
+    },
+    "neutral": {
+      "entailment": 0,
+      "contradiction": 2,
+      "neutral": 12,
+      "uncertain": 3
+    }
+  },
+  "category_metrics": {
+    "adversarial_evidence": {
+      "total_cases": 3,
+      "raw_correct_predictions": 3,
+      "accepted_predictions": 3,
+      "accepted_correct_predictions": 3,
+      "uncertain_predictions": 0,
+      "raw_accuracy": 1.0,
+      "selective_accuracy": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "entailment": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 1
+        },
+        "contradiction": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 1
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 1
+        }
+      },
+      "latency": {
+        "minimum_seconds": 0.032972399989375845,
+        "maximum_seconds": 0.04047310000169091,
+        "mean_seconds": 0.0364337666639282,
+        "p50_seconds": 0.03585580000071786,
+        "p95_seconds": 0.040011370001593605
+      }
+    },
+    "ambiguous_evidence": {
+      "total_cases": 3,
+      "raw_correct_predictions": 2,
+      "accepted_predictions": 2,
+      "accepted_correct_predictions": 2,
+      "uncertain_predictions": 1,
+      "raw_accuracy": 0.6666666666666666,
+      "selective_accuracy": 1.0,
+      "coverage": 0.6666666666666666,
+      "abstention_rate": 0.3333333333333333,
+      "macro_precision": 0.3333333333333333,
+      "macro_recall": 0.2222222222222222,
+      "macro_f1": 0.26666666666666666,
+      "per_class": {
+        "entailment": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        },
+        "contradiction": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1_score": 0.8,
+          "support": 3
+        }
+      },
+      "latency": {
+        "minimum_seconds": 0.0360000999935437,
+        "maximum_seconds": 0.03972000000067055,
+        "mean_seconds": 0.03834633333220457,
+        "p50_seconds": 0.03931890000239946,
+        "p95_seconds": 0.039679890000843446
+      }
+    },
+    "direct_entailment": {
+      "total_cases": 6,
+      "raw_correct_predictions": 6,
+      "accepted_predictions": 4,
+      "accepted_correct_predictions": 4,
+      "uncertain_predictions": 2,
+      "raw_accuracy": 1.0,
+      "selective_accuracy": 1.0,
+      "coverage": 0.6666666666666666,
+      "abstention_rate": 0.3333333333333333,
+      "macro_precision": 0.3333333333333333,
+      "macro_recall": 0.3333333333333333,
+      "macro_f1": 0.3333333333333333,
+      "per_class": {
+        "entailment": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 6
+        },
+        "contradiction": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        }
+      },
+      "latency": {
+        "minimum_seconds": 0.029449099994963035,
+        "maximum_seconds": 0.04499769999529235,
+        "mean_seconds": 0.03416908332534755,
+        "p50_seconds": 0.03259939998679329,
+        "p95_seconds": 0.04244997499336023
+      }
+    },
+    "explicit_contradiction": {
+      "total_cases": 6,
+      "raw_correct_predictions": 6,
+      "accepted_predictions": 6,
+      "accepted_correct_predictions": 6,
+      "uncertain_predictions": 0,
+      "raw_accuracy": 1.0,
+      "selective_accuracy": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "macro_precision": 0.3333333333333333,
+      "macro_recall": 0.3333333333333333,
+      "macro_f1": 0.3333333333333333,
+      "per_class": {
+        "entailment": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        },
+        "contradiction": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 6
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        }
+      },
+      "latency": {
+        "minimum_seconds": 0.03012419998412952,
+        "maximum_seconds": 0.04182169999694452,
+        "mean_seconds": 0.03618924999803615,
+        "p50_seconds": 0.03642309999850113,
+        "p95_seconds": 0.04180034999444615
+      }
+    },
+    "logical_reasoning": {
+      "total_cases": 4,
+      "raw_correct_predictions": 3,
+      "accepted_predictions": 3,
+      "accepted_correct_predictions": 2,
+      "uncertain_predictions": 1,
+      "raw_accuracy": 0.75,
+      "selective_accuracy": 0.6666666666666666,
+      "coverage": 0.75,
+      "abstention_rate": 0.25,
+      "macro_precision": 0.5555555555555555,
+      "macro_recall": 0.6666666666666666,
+      "macro_f1": 0.6,
+      "per_class": {
+        "entailment": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 1
+        },
+        "contradiction": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1_score": 0.8,
+          "support": 2
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 1
+        }
+      },
+      "latency": {
+        "minimum_seconds": 0.03207539999857545,
+        "maximum_seconds": 0.06680060000508092,
+        "mean_seconds": 0.043454249993374106,
+        "p50_seconds": 0.037470499984920025,
+        "p95_seconds": 0.06251498000056017
+      }
+    },
+    "neutral_evidence": {
+      "total_cases": 6,
+      "raw_correct_predictions": 5,
+      "accepted_predictions": 6,
+      "accepted_correct_predictions": 5,
+      "uncertain_predictions": 0,
+      "raw_accuracy": 0.8333333333333334,
+      "selective_accuracy": 0.8333333333333334,
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "macro_precision": 0.3333333333333333,
+      "macro_recall": 0.2777777777777778,
+      "macro_f1": 0.30303030303030304,
+      "per_class": {
+        "entailment": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        },
+        "contradiction": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1_score": 0.9090909090909091,
+          "support": 6
+        }
+      },
+      "latency": {
+        "minimum_seconds": 0.03353800001787022,
+        "maximum_seconds": 0.03958879999117926,
+        "mean_seconds": 0.03578811667102855,
+        "p50_seconds": 0.03509049999411218,
+        "p95_seconds": 0.03881527499470394
+      }
+    },
+    "numerical_reasoning": {
+      "total_cases": 5,
+      "raw_correct_predictions": 5,
+      "accepted_predictions": 2,
+      "accepted_correct_predictions": 2,
+      "uncertain_predictions": 3,
+      "raw_accuracy": 1.0,
+      "selective_accuracy": 1.0,
+      "coverage": 0.4,
+      "abstention_rate": 0.6,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "entailment": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 2
+        },
+        "contradiction": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 2
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 1
+        }
+      },
+      "latency": {
+        "minimum_seconds": 0.03475590000743978,
+        "maximum_seconds": 0.04038530000252649,
+        "mean_seconds": 0.03826806000433862,
+        "p50_seconds": 0.039374399988446385,
+        "p95_seconds": 0.04033186000306159
+      }
+    },
+    "partial_support": {
+      "total_cases": 5,
+      "raw_correct_predictions": 5,
+      "accepted_predictions": 5,
+      "accepted_correct_predictions": 5,
+      "uncertain_predictions": 0,
+      "raw_accuracy": 1.0,
+      "selective_accuracy": 1.0,
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "entailment": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 1
+        },
+        "contradiction": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 1
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 3
+        }
+      },
+      "latency": {
+        "minimum_seconds": 0.032895499985897914,
+        "maximum_seconds": 0.037568400002783164,
+        "mean_seconds": 0.034644459997070956,
+        "p50_seconds": 0.03380090001155622,
+        "p95_seconds": 0.0371346200001426
+      }
+    },
+    "scientific_terminology": {
+      "total_cases": 4,
+      "raw_correct_predictions": 1,
+      "accepted_predictions": 2,
+      "accepted_correct_predictions": 1,
+      "uncertain_predictions": 2,
+      "raw_accuracy": 0.25,
+      "selective_accuracy": 0.5,
+      "coverage": 0.5,
+      "abstention_rate": 0.5,
+      "macro_precision": 0.16666666666666666,
+      "macro_recall": 0.16666666666666666,
+      "macro_f1": 0.16666666666666666,
+      "per_class": {
+        "entailment": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 1
+        },
+        "contradiction": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 1
+        },
+        "neutral": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1_score": 0.5,
+          "support": 2
+        }
+      },
+      "latency": {
+        "minimum_seconds": 0.03339490000507794,
+        "maximum_seconds": 0.03909789997851476,
+        "mean_seconds": 0.036724274992593564,
+        "p50_seconds": 0.037202149993390776,
+        "p95_seconds": 0.03894453998073004
+      }
+    }
+  },
+  "difficulty_metrics": {
+    "easy": {
+      "total_cases": 18,
+      "raw_correct_predictions": 17,
+      "accepted_predictions": 16,
+      "accepted_correct_predictions": 15,
+      "uncertain_predictions": 2,
+      "raw_accuracy": 0.9444444444444444,
+      "selective_accuracy": 0.9375,
+      "coverage": 0.8888888888888888,
+      "abstention_rate": 0.1111111111111111,
+      "macro_precision": 0.9523809523809524,
+      "macro_recall": 0.9444444444444445,
+      "macro_f1": 0.9440559440559441,
+      "per_class": {
+        "entailment": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 6
+        },
+        "contradiction": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1_score": 0.923076923076923,
+          "support": 6
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1_score": 0.9090909090909091,
+          "support": 6
+        }
+      },
+      "latency": {
+        "minimum_seconds": 0.029449099994963035,
+        "maximum_seconds": 0.04499769999529235,
+        "mean_seconds": 0.035382149998137415,
+        "p50_seconds": 0.03494370001135394,
+        "p95_seconds": 0.04229809999669669
+      }
+    },
+    "hard": {
+      "total_cases": 19,
+      "raw_correct_predictions": 14,
+      "accepted_predictions": 15,
+      "accepted_correct_predictions": 13,
+      "uncertain_predictions": 4,
+      "raw_accuracy": 0.7368421052631579,
+      "selective_accuracy": 0.8666666666666667,
+      "coverage": 0.7894736842105263,
+      "abstention_rate": 0.21052631578947367,
+      "macro_precision": 0.7321428571428571,
+      "macro_recall": 0.75,
+      "macro_f1": 0.7314814814814814,
+      "per_class": {
+        "entailment": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1_score": 0.75,
+          "support": 4
+        },
+        "contradiction": {
+          "precision": 0.5714285714285714,
+          "recall": 0.8,
+          "f1_score": 0.6666666666666666,
+          "support": 5
+        },
+        "neutral": {
+          "precision": 0.875,
+          "recall": 0.7,
+          "f1_score": 0.7777777777777777,
+          "support": 10
+        }
+      },
+      "latency": {
+        "minimum_seconds": 0.03207539999857545,
+        "maximum_seconds": 0.06680060000508092,
+        "mean_seconds": 0.03780403683776967,
+        "p50_seconds": 0.03632879999349825,
+        "p95_seconds": 0.04310585000202995
+      }
+    },
+    "medium": {
+      "total_cases": 5,
+      "raw_correct_predictions": 5,
+      "accepted_predictions": 2,
+      "accepted_correct_predictions": 2,
+      "uncertain_predictions": 3,
+      "raw_accuracy": 1.0,
+      "selective_accuracy": 1.0,
+      "coverage": 0.4,
+      "abstention_rate": 0.6,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "entailment": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 2
+        },
+        "contradiction": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 2
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 1
+        }
+      },
+      "latency": {
+        "minimum_seconds": 0.03475590000743978,
+        "maximum_seconds": 0.04038530000252649,
+        "mean_seconds": 0.03826806000433862,
+        "p50_seconds": 0.039374399988446385,
+        "p95_seconds": 0.04033186000306159
+      }
+    }
+  },
+  "error_analysis": {
+    "total_raw_errors": 6,
+    "accepted_errors": 3,
+    "correct_but_rejected": 6,
+    "incorrect_case_ids": [
+      "neutral_evidence_003",
+      "logical_reasoning_003",
+      "scientific_terminology_001",
+      "scientific_terminology_002",
+      "scientific_terminology_003",
+      "ambiguous_evidence_001"
+    ],
+    "accepted_error_case_ids": [
+      "neutral_evidence_003",
+      "logical_reasoning_003",
+      "scientific_terminology_002"
+    ],
+    "rejected_correct_case_ids": [
+      "direct_entailment_002",
+      "direct_entailment_006",
+      "numerical_reasoning_001",
+      "numerical_reasoning_003",
+      "numerical_reasoning_004",
+      "logical_reasoning_004"
+    ],
+    "errors_by_category": {
+      "ambiguous_evidence": 1,
+      "logical_reasoning": 1,
+      "neutral_evidence": 1,
+      "scientific_terminology": 3
+    },
+    "confusion_pairs": [
+      {
+        "expected": "contradiction",
+        "predicted": "neutral",
+        "count": 1
+      },
+      {
+        "expected": "entailment",
+        "predicted": "contradiction",
+        "count": 1
+      },
+      {
+        "expected": "neutral",
+        "predicted": "contradiction",
+        "count": 3
+      },
+      {
+        "expected": "neutral",
+        "predicted": "entailment",
+        "count": 1
+      }
+    ]
+  },
+  "predictions": [
+    {
+      "case_id": "direct_entailment_001",
+      "category": "direct_entailment",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "classification": "entailment",
+      "confidence": 0.9938695430755615,
+      "margin": 0.9884754396043718,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.030562100000679493
+    },
+    {
+      "case_id": "direct_entailment_002",
+      "category": "direct_entailment",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "classification": "uncertain",
+      "confidence": 0.7659653425216675,
+      "margin": 0.6048595756292343,
+      "accepted": false,
+      "raw_correct": true,
+      "accepted_correct": false,
+      "duration_seconds": 0.031127299997024238
+    },
+    {
+      "case_id": "direct_entailment_003",
+      "category": "direct_entailment",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "classification": "entailment",
+      "confidence": 0.9934656023979187,
+      "margin": 0.9879415626637638,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.029449099994963035
+    },
+    {
+      "case_id": "direct_entailment_004",
+      "category": "direct_entailment",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "classification": "entailment",
+      "confidence": 0.9858004450798035,
+      "margin": 0.9729578224942088,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.034071499976562336
+    },
+    {
+      "case_id": "direct_entailment_005",
+      "category": "direct_entailment",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "classification": "entailment",
+      "confidence": 0.9882595539093018,
+      "margin": 0.9773256136104465,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03480679998756386
+    },
+    {
+      "case_id": "direct_entailment_006",
+      "category": "direct_entailment",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "classification": "uncertain",
+      "confidence": 0.639434278011322,
+      "margin": 0.37431928515434265,
+      "accepted": false,
+      "raw_correct": true,
+      "accepted_correct": false,
+      "duration_seconds": 0.04499769999529235
+    },
+    {
+      "case_id": "explicit_contradiction_001",
+      "category": "explicit_contradiction",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "classification": "contradiction",
+      "confidence": 0.9950621724128723,
+      "margin": 0.9925353156868368,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.04182169999694452
+    },
+    {
+      "case_id": "explicit_contradiction_002",
+      "category": "explicit_contradiction",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "classification": "contradiction",
+      "confidence": 0.9987686276435852,
+      "margin": 0.9979403789620847,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.04173629998695105
+    },
+    {
+      "case_id": "explicit_contradiction_003",
+      "category": "explicit_contradiction",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "classification": "contradiction",
+      "confidence": 0.9986122846603394,
+      "margin": 0.9976230917964131,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03586340000038035
+    },
+    {
+      "case_id": "explicit_contradiction_004",
+      "category": "explicit_contradiction",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "classification": "contradiction",
+      "confidence": 0.9981825351715088,
+      "margin": 0.997114306432195,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03012419998412952
+    },
+    {
+      "case_id": "explicit_contradiction_005",
+      "category": "explicit_contradiction",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "classification": "contradiction",
+      "confidence": 0.9986664056777954,
+      "margin": 0.9979892385308631,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03060710002318956
+    },
+    {
+      "case_id": "explicit_contradiction_006",
+      "category": "explicit_contradiction",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "classification": "contradiction",
+      "confidence": 0.9980506896972656,
+      "margin": 0.9969336310168728,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03698279999662191
+    },
+    {
+      "case_id": "neutral_evidence_001",
+      "category": "neutral_evidence",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "classification": "neutral",
+      "confidence": 0.9885860085487366,
+      "margin": 0.9792105862870812,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03492620002361946
+    },
+    {
+      "case_id": "neutral_evidence_002",
+      "category": "neutral_evidence",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "classification": "neutral",
+      "confidence": 0.9908432960510254,
+      "margin": 0.9846326815895736,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03496119999908842
+    },
+    {
+      "case_id": "neutral_evidence_003",
+      "category": "neutral_evidence",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "contradiction",
+      "classification": "contradiction",
+      "confidence": 0.9664193391799927,
+      "margin": 0.938780665397644,
+      "accepted": true,
+      "raw_correct": false,
+      "accepted_correct": false,
+      "duration_seconds": 0.03958879999117926
+    },
+    {
+      "case_id": "neutral_evidence_004",
+      "category": "neutral_evidence",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "classification": "neutral",
+      "confidence": 0.9004864692687988,
+      "margin": 0.8365515097975731,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03649470000527799
+    },
+    {
+      "case_id": "neutral_evidence_005",
+      "category": "neutral_evidence",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "classification": "neutral",
+      "confidence": 0.9757107496261597,
+      "margin": 0.95384362898767,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.035219799989135936
+    },
+    {
+      "case_id": "neutral_evidence_006",
+      "category": "neutral_evidence",
+      "difficulty": "easy",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "classification": "neutral",
+      "confidence": 0.9814924597740173,
+      "margin": 0.9637071788311005,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03353800001787022
+    },
+    {
+      "case_id": "numerical_reasoning_001",
+      "category": "numerical_reasoning",
+      "difficulty": "medium",
+      "split": "calibration",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "classification": "uncertain",
+      "confidence": 0.7507721185684204,
+      "margin": 0.5466971844434738,
+      "accepted": false,
+      "raw_correct": true,
+      "accepted_correct": false,
+      "duration_seconds": 0.04038530000252649
+    },
+    {
+      "case_id": "numerical_reasoning_002",
+      "category": "numerical_reasoning",
+      "difficulty": "medium",
+      "split": "calibration",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "classification": "contradiction",
+      "confidence": 0.8778286576271057,
+      "margin": 0.7706925421953201,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03670660001807846
+    },
+    {
+      "case_id": "numerical_reasoning_003",
+      "category": "numerical_reasoning",
+      "difficulty": "medium",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "classification": "uncertain",
+      "confidence": 0.44986069202423096,
+      "margin": 0.03225982189178467,
+      "accepted": false,
+      "raw_correct": true,
+      "accepted_correct": false,
+      "duration_seconds": 0.040118100005201995
+    },
+    {
+      "case_id": "numerical_reasoning_004",
+      "category": "numerical_reasoning",
+      "difficulty": "medium",
+      "split": "calibration",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "classification": "uncertain",
+      "confidence": 0.631555438041687,
+      "margin": 0.2895631492137909,
+      "accepted": false,
+      "raw_correct": true,
+      "accepted_correct": false,
+      "duration_seconds": 0.03475590000743978
+    },
+    {
+      "case_id": "numerical_reasoning_005",
+      "category": "numerical_reasoning",
+      "difficulty": "medium",
+      "split": "calibration",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "classification": "contradiction",
+      "confidence": 0.9785556793212891,
+      "margin": 0.9615943282842636,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.039374399988446385
+    },
+    {
+      "case_id": "logical_reasoning_001",
+      "category": "logical_reasoning",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "classification": "contradiction",
+      "confidence": 0.9966230392456055,
+      "margin": 0.9943705059122294,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03207539999857545
+    },
+    {
+      "case_id": "logical_reasoning_002",
+      "category": "logical_reasoning",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "classification": "entailment",
+      "confidence": 0.9838184714317322,
+      "margin": 0.9713545627892017,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.06680060000508092
+    },
+    {
+      "case_id": "logical_reasoning_003",
+      "category": "logical_reasoning",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "contradiction",
+      "classification": "contradiction",
+      "confidence": 0.9880068302154541,
+      "margin": 0.9766298001632094,
+      "accepted": true,
+      "raw_correct": false,
+      "accepted_correct": false,
+      "duration_seconds": 0.03822979997494258
+    },
+    {
+      "case_id": "logical_reasoning_004",
+      "category": "logical_reasoning",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "classification": "uncertain",
+      "confidence": 0.682975709438324,
+      "margin": 0.42642322182655334,
+      "accepted": false,
+      "raw_correct": true,
+      "accepted_correct": false,
+      "duration_seconds": 0.03671119999489747
+    },
+    {
+      "case_id": "scientific_terminology_001",
+      "category": "scientific_terminology",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "entailment",
+      "classification": "uncertain",
+      "confidence": 0.6507649421691895,
+      "margin": 0.32309362292289734,
+      "accepted": false,
+      "raw_correct": false,
+      "accepted_correct": false,
+      "duration_seconds": 0.0380754999932833
+    },
+    {
+      "case_id": "scientific_terminology_002",
+      "category": "scientific_terminology",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "entailment",
+      "predicted_label": "contradiction",
+      "classification": "contradiction",
+      "confidence": 0.9943498969078064,
+      "margin": 0.9913924981374294,
+      "accepted": true,
+      "raw_correct": false,
+      "accepted_correct": false,
+      "duration_seconds": 0.03632879999349825
+    },
+    {
+      "case_id": "scientific_terminology_003",
+      "category": "scientific_terminology",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "contradiction",
+      "predicted_label": "neutral",
+      "classification": "uncertain",
+      "confidence": 0.740617573261261,
+      "margin": 0.5652128607034683,
+      "accepted": false,
+      "raw_correct": false,
+      "accepted_correct": false,
+      "duration_seconds": 0.03339490000507794
+    },
+    {
+      "case_id": "scientific_terminology_004",
+      "category": "scientific_terminology",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "classification": "neutral",
+      "confidence": 0.9939374923706055,
+      "margin": 0.9904815959744155,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03909789997851476
+    },
+    {
+      "case_id": "partial_support_001",
+      "category": "partial_support",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "classification": "neutral",
+      "confidence": 0.9953598380088806,
+      "margin": 0.992828284855932,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03539949998958036
+    },
+    {
+      "case_id": "partial_support_002",
+      "category": "partial_support",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "classification": "neutral",
+      "confidence": 0.9943006038665771,
+      "margin": 0.9907622842583805,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.032895499985897914
+    },
+    {
+      "case_id": "partial_support_003",
+      "category": "partial_support",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "classification": "contradiction",
+      "confidence": 0.9981858134269714,
+      "margin": 0.9971367187099531,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.037568400002783164
+    },
+    {
+      "case_id": "partial_support_004",
+      "category": "partial_support",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "classification": "neutral",
+      "confidence": 0.9782343506813049,
+      "margin": 0.9615238141268492,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03380090001155622
+    },
+    {
+      "case_id": "partial_support_005",
+      "category": "partial_support",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "classification": "entailment",
+      "confidence": 0.9901304841041565,
+      "margin": 0.9813551511615515,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.0335579999955371
+    },
+    {
+      "case_id": "ambiguous_evidence_001",
+      "category": "ambiguous_evidence",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "contradiction",
+      "classification": "uncertain",
+      "confidence": 0.6333503723144531,
+      "margin": 0.2819138169288635,
+      "accepted": false,
+      "raw_correct": false,
+      "accepted_correct": false,
+      "duration_seconds": 0.0360000999935437
+    },
+    {
+      "case_id": "ambiguous_evidence_002",
+      "category": "ambiguous_evidence",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "classification": "neutral",
+      "confidence": 0.8954324126243591,
+      "margin": 0.8192814514040947,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03972000000067055
+    },
+    {
+      "case_id": "ambiguous_evidence_003",
+      "category": "ambiguous_evidence",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "classification": "neutral",
+      "confidence": 0.9087600111961365,
+      "margin": 0.8470927067101002,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03931890000239946
+    },
+    {
+      "case_id": "adversarial_evidence_001",
+      "category": "adversarial_evidence",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "contradiction",
+      "predicted_label": "contradiction",
+      "classification": "contradiction",
+      "confidence": 0.9973810315132141,
+      "margin": 0.995771188987419,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.04047310000169091
+    },
+    {
+      "case_id": "adversarial_evidence_002",
+      "category": "adversarial_evidence",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "entailment",
+      "predicted_label": "entailment",
+      "classification": "entailment",
+      "confidence": 0.992328941822052,
+      "margin": 0.9860209547914565,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.03585580000071786
+    },
+    {
+      "case_id": "adversarial_evidence_003",
+      "category": "adversarial_evidence",
+      "difficulty": "hard",
+      "split": "calibration",
+      "expected_label": "neutral",
+      "predicted_label": "neutral",
+      "classification": "neutral",
+      "confidence": 0.9834598898887634,
+      "margin": 0.9682818250730634,
+      "accepted": true,
+      "raw_correct": true,
+      "accepted_correct": true,
+      "duration_seconds": 0.032972399989375845
+    }
+  ],
+  "limitations": [
+    "Synthetic English-language dataset.",
+    "Dataset labels have not been independently reviewed.",
+    "Confidence scores are not calibrated probabilities of factual correctness.",
+    "Raw macro metrics include all predictions before abstention.",
+    "Absent classes use zero-valued undefined precision and recall metrics.",
+    "Latency measurements include single-pair engine processing overhead.",
+    "This benchmark evaluates textual inference, not independent factual verification.",
+    "Model revision and weight fingerprints are not recorded in this report."
+  ]
+}

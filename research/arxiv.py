@@ -1,6 +1,7 @@
 
 import time
-import xml.etree.ElementTree as ET
+from defusedxml import ElementTree as ET
+from defusedxml.common import DefusedXmlException
 
 from pydantic import ValidationError
 
@@ -265,7 +266,12 @@ class ArxivProvider:
 
         try:
 
-            root = ET.fromstring(xml_text)
+            root = ET.fromstring(xml_text, forbid_dtd=True, forbid_entities=True, forbid_external=True)
+
+        except DefusedXmlException as exc:
+            raise ResearchSecurityError(
+                "Unsafe XML response rejected."
+            ) from exc
 
         except ET.ParseError as exc:
 

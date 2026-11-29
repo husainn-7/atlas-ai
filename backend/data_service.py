@@ -11,11 +11,42 @@ from evidence.ranking import EvidenceRanker
 
 from evidence.assessment import ClaimAssessmentEngine
 
+from evidence.hybrid import HybridAssessmentEngine
+
+from evidence.nli import NLIEngine
+from evidence.nli_manager import NLIModelManager
+from evidence.nli_config import NLI_MODEL_NAME
+from evidence.nli_registry import CITECHECK_MODEL_NAME
+
 from backend.research_service import (
     ResearchService,
     ResearchServiceError,
     ResearchBusyError,
 )
+
+
+
+class ManagedNLIAdapter:
+    """Bind an assessment engine to an approved model."""
+
+    def __init__(self, manager, model_name):
+
+        self.manager = manager
+
+        self.model_name = model_name
+
+    @property
+    def is_loaded(self):
+        status = self.manager.status()
+        return status["loaded"] and status["active_model"] == self.model_name
+
+    def classify(self, premise, hypothesis):
+
+        return self.manager.classify(
+            premise=premise,
+            hypothesis=hypothesis,
+            model_name=self.model_name,
+        )
 
 
 class DataService:
@@ -29,6 +60,12 @@ class DataService:
         )
 
         self._retriever = None
+
+        self._nli_engine = None
+
+        self._nli_manager = NLIModelManager(
+            engine_factory=NLIEngine,
+        )
 
     @contextmanager
     def exclusive_operation(self):
@@ -49,6 +86,25 @@ class DataService:
         finally:
 
             lock.release()
+
+    def get_nli_engine(self):
+        """Return a lazy, managed lightweight adapter."""
+
+        if self._nli_engine is None:
+
+            self._nli_engine = ManagedNLIAdapter(
+                self._nli_manager,
+                NLI_MODEL_NAME,
+            )
+
+        return self._nli_engine
+
+    def get_scientific_nli_engine(self):
+
+        return ManagedNLIAdapter(
+            self._nli_manager,
+            CITECHECK_MODEL_NAME,
+        )
 
     def get_retriever(self):
 
@@ -227,15 +283,29 @@ class DataService:
                 ),
             )
 
-            assessor = ClaimAssessmentEngine(
-                llm_engine=(
-                    self.research_service.get_engine(
-                        request.model
-                    )
-                ),
+            if request.assessment_method == "nli":
 
-                ranker=ranker,
-            )
+                assessor = HybridAssessmentEngine(
+                    nli_engine=(
+                        self.get_scientific_nli_engine()
+                        if request.nli_profile == 'scientific'
+                        else self.get_nli_engine()
+                    ),
+
+                    ranker=ranker,
+                )
+
+            else:
+
+                assessor = ClaimAssessmentEngine(
+                    llm_engine=(
+                        self.research_service.get_engine(
+                            request.model
+                        )
+                    ),
+
+                    ranker=ranker,
+                )
 
             report = assessor.assess(
                 [request.claim],

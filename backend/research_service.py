@@ -33,6 +33,7 @@ class ResearchService:
 
         self._engines = {}
         self._inference_lock = Lock()
+        self._academic_lock = Lock()
 
     def get_engine(self, model="light"):
 
@@ -190,6 +191,7 @@ class ResearchService:
 
             self._inference_lock.release()
 
+
     def academic_search(
         self,
         request,
@@ -204,13 +206,27 @@ class ResearchService:
                 "requires confirmation."
             )
 
-        engine = AcademicSearchEngine()
+        if not self._academic_lock.acquire(
+            blocking=False
+        ):
 
-        result = engine.search(
-            request,
-            confirmed=True,
-        )
+            raise ResearchBusyError(
+                "Another academic search is running."
+            )
 
-        return result.model_dump(
-            mode="json"
-        )
+        try:
+
+            engine = AcademicSearchEngine()
+
+            result = engine.search(
+                request,
+                confirmed=True,
+            )
+
+            return result.model_dump(
+                mode="json"
+            )
+
+        finally:
+
+            self._academic_lock.release()

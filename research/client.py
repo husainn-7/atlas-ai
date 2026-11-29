@@ -178,6 +178,12 @@ class ResearchHTTPClient:
             - time.monotonic()
         )
 
+        if remaining > MAX_RETRY_WAIT:
+
+            raise ResearchHTTPError(
+                "Academic provider is in an extended cooldown. Try again later."
+            )
+
         if remaining > 0:
 
             time.sleep(remaining)

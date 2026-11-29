@@ -73,6 +73,16 @@ class EvidenceAPIRequest(APISchema):
 
     model: ModelChoice = "light"
 
+    assessment_method: Literal[
+        "llm",
+        "nli",
+    ] = "llm"
+
+    nli_profile: Literal[
+        "lightweight",
+        "scientific",
+    ] = "lightweight"
+
     confirmed: bool = Field(
         default=False,
         strict=True,

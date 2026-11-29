@@ -1,0 +1,9 @@
+# Scientific Evidence Test Document
+
+In a controlled experiment, a solar panel achieved an energy conversion efficiency of 22%.
+
+The experiment lasted exactly three hours.
+
+The researchers found that increasing the operating temperature reduced the efficiency of the solar panel.
+
+The study did not investigate the manufacturing cost of the solar panel.

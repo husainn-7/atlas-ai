@@ -161,6 +161,9 @@ const FIELD_LABELS: Record<string, string> = {
 };
 
 const FIELD_NOTES: Record<string, string> = {
+  request_body_limit_enforced: "HTTP request bodies are validated before endpoint processing.",
+  document_request_limit_bytes: "Maximum HTTP body size for raw document imports (20 MiB).",
+  memory_request_limit_bytes: "Maximum HTTP body size for research archive saves (12 MiB). Stored research records remain subject to a separate 10 MiB limit.",
   development_mode:
     "Configured development flag; not a deployment security guarantee.",
 
@@ -189,7 +192,7 @@ const FIELD_NOTES: Record<string, string> = {
     "Model-generated research is not independently fact-checked.",
 
   configured_request_body_limit_bytes:
-    "Declared configuration value. Global request-size middleware enforcement is not currently established.",
+    "Default HTTP request-body limit enforced by security middleware. Document imports and research archive saves have separate limits.",
 
   configured_host:
     "Configured host; the actual listening address depends on the server launch command.",

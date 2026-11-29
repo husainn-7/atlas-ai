@@ -1,6 +1,11 @@
 
 from fastapi import APIRouter
 
+from backend.security import (
+    DOCUMENT_REQUEST_LIMIT,
+    MEMORY_REQUEST_LIMIT,
+)
+
 from core import config as core_config
 
 from memory import config as memory_config
@@ -207,6 +212,9 @@ def create_configuration_router():
                     core_config.API_PORT,
                 "configured_request_body_limit_bytes":
                     core_config.MAX_REQUEST_BODY_BYTES,
+                "request_body_limit_enforced": True,
+                "document_request_limit_bytes": DOCUMENT_REQUEST_LIMIT,
+                "memory_request_limit_bytes": MEMORY_REQUEST_LIMIT,
                 "configuration_updates_supported": False,
             },
 
@@ -224,8 +232,8 @@ def create_configuration_router():
                 "Explicitly confirmed academic searches "
                 "remain available.",
 
-                "The configured request body limit does not "
-                "establish global middleware enforcement.",
+                "The default request body limit is enforced by "
+                "global middleware enforcement, with endpoint-specific exceptions.",
 
                 "Configuration cannot be modified through "
                 "this endpoint.",

@@ -29,6 +29,14 @@ from backend.memory_routes import create_memory_router
 from backend.configuration_routes import create_configuration_router
 
 
+from backend.security import (
+    RequestBodyLimitMiddleware,
+    BrowserOriginMiddleware,
+    SecurityHeadersMiddleware,
+    RequestConcurrencyMiddleware,
+)
+
+
 def create_app() -> FastAPI:
 
     app = FastAPI(
@@ -144,6 +152,11 @@ def create_app() -> FastAPI:
     app.include_router(create_document_router(data_service))
 
     app.include_router(create_configuration_router())
+
+    app.add_middleware(RequestBodyLimitMiddleware)
+    app.add_middleware(BrowserOriginMiddleware)
+    app.add_middleware(RequestConcurrencyMiddleware)
+    app.add_middleware(SecurityHeadersMiddleware)
 
     return app
 

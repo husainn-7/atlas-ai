@@ -1,0 +1,685 @@
+{
+  "experiment": "controlled_semantic_retrieval",
+  "dataset_sha256": "f574a09d2d8e795f9c6386d4a93378a34df7d937c116bb6cd638b7e0f263d157",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimensions": 384,
+  "index_type": "FAISS IndexFlatIP",
+  "minimum_similarity_filter": null,
+  "passage_count": 20,
+  "query_count": 15,
+  "summary": {
+    "1": {
+      "precision": 1.0,
+      "recall": 0.8555555555555555,
+      "reciprocal_rank": 1.0,
+      "hit_rate": 1.0
+    },
+    "3": {
+      "precision": 0.4222222222222222,
+      "recall": 0.9777777777777777,
+      "reciprocal_rank": 1.0,
+      "hit_rate": 1.0
+    },
+    "5": {
+      "precision": 0.26666666666666666,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "hit_rate": 1.0
+    }
+  },
+  "execution": {
+    "model_load_seconds": 17.72538569997414,
+    "index_build_seconds": 0.13046810001833364,
+    "mean_query_seconds": 0.01788641999786099,
+    "median_query_seconds": 0.01820589997805655,
+    "maximum_query_seconds": 0.020175699988612905
+  },
+  "predictions": [
+    {
+      "query_id": "Q01",
+      "query": "How do photovoltaic cells produce electricity?",
+      "relevant_ids": [
+        "D01"
+      ],
+      "retrieved_ids": [
+        "D01",
+        "D02",
+        "D04",
+        "D03",
+        "D17"
+      ],
+      "similarity_scores": [
+        0.7910253405570984,
+        0.48738133907318115,
+        0.46337050199508667,
+        0.44536107778549194,
+        0.10096383094787598
+      ],
+      "duration_seconds": 0.01820589997805655,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    {
+      "query_id": "Q02",
+      "query": "What happens to solar panel performance when temperature increases?",
+      "relevant_ids": [
+        "D02"
+      ],
+      "retrieved_ids": [
+        "D02",
+        "D01",
+        "D04",
+        "D03",
+        "D07"
+      ],
+      "similarity_scores": [
+        0.6570272445678711,
+        0.473418653011322,
+        0.1583484262228012,
+        0.12633246183395386,
+        0.08690376579761505
+      ],
+      "duration_seconds": 0.015353099995991215,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    {
+      "query_id": "Q03",
+      "query": "Technologies that convert renewable natural resources into electricity",
+      "relevant_ids": [
+        "D01",
+        "D04"
+      ],
+      "retrieved_ids": [
+        "D04",
+        "D01",
+        "D02",
+        "D03",
+        "D20"
+      ],
+      "similarity_scores": [
+        0.5566814541816711,
+        0.5424854159355164,
+        0.37123000621795654,
+        0.33571112155914307,
+        0.10228227078914642
+      ],
+      "duration_seconds": 0.01799570000730455,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "3": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "5": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    {
+      "query_id": "Q04",
+      "query": "How can electrical energy be stored chemically?",
+      "relevant_ids": [
+        "D03"
+      ],
+      "retrieved_ids": [
+        "D03",
+        "D01",
+        "D04",
+        "D02",
+        "D10"
+      ],
+      "similarity_scores": [
+        0.5733678340911865,
+        0.36815840005874634,
+        0.3672049939632416,
+        0.27301374077796936,
+        0.18672993779182434
+      ],
+      "duration_seconds": 0.01892140001291409,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    {
+      "query_id": "Q05",
+      "query": "Learning from examples with known target labels",
+      "relevant_ids": [
+        "D05"
+      ],
+      "retrieved_ids": [
+        "D05",
+        "D06",
+        "D08",
+        "D19",
+        "D20"
+      ],
+      "similarity_scores": [
+        0.6042914390563965,
+        0.40709054470062256,
+        0.3734290599822998,
+        0.3081700801849365,
+        0.27278757095336914
+      ],
+      "duration_seconds": 0.01823270000750199,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    {
+      "query_id": "Q06",
+      "query": "Discovering groups in unlabelled datasets",
+      "relevant_ids": [
+        "D06"
+      ],
+      "retrieved_ids": [
+        "D06",
+        "D05",
+        "D19",
+        "D08",
+        "D16"
+      ],
+      "similarity_scores": [
+        0.6278925538063049,
+        0.3803847134113312,
+        0.2714921832084656,
+        0.2698812484741211,
+        0.25757265090942383
+      ],
+      "duration_seconds": 0.020175699988612905,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    {
+      "query_id": "Q07",
+      "query": "Evaluation metrics involving positive prediction correctness and detection completeness",
+      "relevant_ids": [
+        "D07",
+        "D08",
+        "D09"
+      ],
+      "retrieved_ids": [
+        "D07",
+        "D08",
+        "D05",
+        "D09",
+        "D06"
+      ],
+      "similarity_scores": [
+        0.6051008701324463,
+        0.4978516101837158,
+        0.3093217611312866,
+        0.26998746395111084,
+        0.25116273760795593
+      ],
+      "duration_seconds": 0.016805199993541464,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "3": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "5": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    {
+      "query_id": "Q08",
+      "query": "How is the harmonic mean of classification precision and recall calculated?",
+      "relevant_ids": [
+        "D09"
+      ],
+      "retrieved_ids": [
+        "D09",
+        "D08",
+        "D07",
+        "D06",
+        "D05"
+      ],
+      "similarity_scores": [
+        0.6293697357177734,
+        0.5378333330154419,
+        0.4695214629173279,
+        0.2855174243450165,
+        0.22144527733325958
+      ],
+      "duration_seconds": 0.015456699999049306,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    {
+      "query_id": "Q09",
+      "query": "Protecting confidential information through ciphertext",
+      "relevant_ids": [
+        "D10"
+      ],
+      "retrieved_ids": [
+        "D10",
+        "D12",
+        "D11",
+        "D13",
+        "D14"
+      ],
+      "similarity_scores": [
+        0.7696374654769897,
+        0.2884248197078705,
+        0.18147598206996918,
+        0.1396532654762268,
+        0.12680858373641968
+      ],
+      "duration_seconds": 0.01884169998811558,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    {
+      "query_id": "Q10",
+      "query": "Preventing unauthorised account access using multiple identity checks",
+      "relevant_ids": [
+        "D11"
+      ],
+      "retrieved_ids": [
+        "D11",
+        "D12",
+        "D10",
+        "D08",
+        "D16"
+      ],
+      "similarity_scores": [
+        0.5123189091682434,
+        0.19762524962425232,
+        0.11380894482135773,
+        0.06479272991418839,
+        0.041966840624809265
+      ],
+      "duration_seconds": 0.017741199990268797,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    {
+      "query_id": "Q11",
+      "query": "Fraudulent messages designed to steal confidential credentials",
+      "relevant_ids": [
+        "D12"
+      ],
+      "retrieved_ids": [
+        "D12",
+        "D10",
+        "D11",
+        "D08",
+        "D02"
+      ],
+      "similarity_scores": [
+        0.5358941555023193,
+        0.3330744206905365,
+        0.33003824949264526,
+        0.04618329182267189,
+        0.04015723615884781
+      ],
+      "duration_seconds": 0.018573799985460937,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    {
+      "query_id": "Q12",
+      "query": "Improving the speed of database searches",
+      "relevant_ids": [
+        "D14"
+      ],
+      "retrieved_ids": [
+        "D14",
+        "D13",
+        "D19",
+        "D20",
+        "D05"
+      ],
+      "similarity_scores": [
+        0.7666921615600586,
+        0.36258217692375183,
+        0.3541471064090729,
+        0.25462019443511963,
+        0.1637813001871109
+      ],
+      "duration_seconds": 0.02002529997844249,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    {
+      "query_id": "Q13",
+      "query": "Experimental and observational approaches to medical research",
+      "relevant_ids": [
+        "D15",
+        "D16"
+      ],
+      "retrieved_ids": [
+        "D16",
+        "D15",
+        "D17",
+        "D18",
+        "D07"
+      ],
+      "similarity_scores": [
+        0.5761691331863403,
+        0.4076516628265381,
+        0.26721298694610596,
+        0.22593404352664948,
+        0.16488675773143768
+      ],
+      "duration_seconds": 0.017937399999937043,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "3": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "5": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    {
+      "query_id": "Q14",
+      "query": "Does a statistically significant finding necessarily have clinical value?",
+      "relevant_ids": [
+        "D18"
+      ],
+      "retrieved_ids": [
+        "D18",
+        "D16",
+        "D07",
+        "D08",
+        "D09"
+      ],
+      "similarity_scores": [
+        0.7039459943771362,
+        0.38980674743652344,
+        0.3572416305541992,
+        0.28680312633514404,
+        0.26933753490448
+      ],
+      "duration_seconds": 0.018265800026711076,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        }
+      }
+    },
+    {
+      "query_id": "Q15",
+      "query": "Finding relevant external information using embeddings for language model generation",
+      "relevant_ids": [
+        "D19",
+        "D20"
+      ],
+      "retrieved_ids": [
+        "D20",
+        "D19",
+        "D05",
+        "D13",
+        "D06"
+      ],
+      "similarity_scores": [
+        0.6349518299102783,
+        0.4155834913253784,
+        0.3273213505744934,
+        0.16807973384857178,
+        0.13811498880386353
+      ],
+      "duration_seconds": 0.015764700016006827,
+      "metrics": {
+        "1": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "3": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        },
+        "5": {
+          "precision": 0.4,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "hit_rate": 1.0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Small synthetic corpus with manually assigned relevance labels.",
+    "Relevance annotations are not independently reviewed.",
+    "Benchmark uses the existing embedding engine and an isolated FAISS index.",
+    "Document ingestion, persistent storage and API overhead are not measured.",
+    "Embedding model revision and weight hashes are not recorded.",
+    "No minimum similarity threshold is applied.",
+    "Every query has at least one labelled relevant passage."
+  ],
+  "production_index_modified": false,
+  "production_document_library_modified": false
+}
